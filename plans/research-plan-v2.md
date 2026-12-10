@@ -33,3 +33,23 @@ Each uses the v1 machinery unchanged: completed 1-minute bars, the v1 stop rules
 4. **Before any money:** a pass still needs a time-decay check. The option estimate ignores decay, which
    matters for the all-day holds in M1 and M2 on contracts 1–7 days from expiry. Then a stretch of paper
    trading.
+
+## Result (run 2026-12-09, training years only)
+
+| Id | Trades | Won | QQQ terms, avg R (95% range) | Option estimate, avg R (95% range) | Qualifies |
+|---|---|---|---|---|---|
+| M1 | 1,745 | 26% | **+0.146** (+0.037 to +0.254) | −0.033 (−0.125 to +0.059) | No |
+| M2 | 1,753 | 22% | **+0.143** (+0.027 to +0.260) | −0.042 (−0.141 to +0.057) | No |
+| L1 | 1,295 | 48% | **+0.081** (+0.024 to +0.138) | −0.057 (−0.107 to −0.007) | No |
+| L2 | 610 | 46% | +0.034 (−0.048 to +0.115) | −0.100 (−0.171 to −0.028) | No |
+
+**Outcome under the plan: no v2 from these ideas. The held-out years 2023–2026 were not loaded or scored.**
+
+**What it shows:** M1, M2 and L1 have an edge in QQQ itself (ranges above zero), in line with the published
+research, but a $4 spread on a $50-risk contract costs about as much as the edge. M1 and M2 hold all day,
+and the estimate leaves out a full day of time decay on 1–7-day contracts, so they're worse than shown. (Dollar
+totals for M1 and M2 come out slightly positive while their average R is negative: trades with small stops
+lose most to the spread in R terms but little in dollars. Either way, about zero per trade.)
+
+Any follow-up is a new plan, recorded before it runs: for example, measuring real spreads at the bot's entry
+times, or a different instrument. These training results may guide it; the held-out years are still unused.
