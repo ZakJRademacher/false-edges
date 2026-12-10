@@ -1,8 +1,8 @@
-"""Screen (docs/research-screen-ibs-putspread.md): sell a $1-wide SPY put spread after a weak close.
+"""Screen (plans/research-screen-ibs-putspread.md): sell a $1-wide SPY put spread after a weak close.
 
-    .venv\\Scripts\\python scripts\\screen_putspread.py
+    .venv\\Scripts\\python research\\screen_putspread.py
 
-Read-only market data: Alpaca 1-minute option trade bars (2024), cached in history/options/. Signal from
+Read-only market data: Alpaca 1-minute option trade bars (2024), cached in data/raw/options/. Signal from
 Yahoo daily SPY bars; SPY's 9:45 price from Alpaca minute bars. One run; settings are fixed in the doc.
 """
 import json
@@ -14,7 +14,7 @@ from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import alpaca_history as ah  # noqa: E402
 import daily_history as dh  # noqa: E402
@@ -24,7 +24,7 @@ from optbot.config import NY  # noqa: E402
 
 UTC = timezone.utc
 START, END = date(2024, 2, 15), date(2024, 12, 31)
-CACHE = ROOT / "history" / "options"
+CACHE = ROOT / "data" / "raw" / "options"
 ENTRY, EXIT = ((9, 30), (9, 45)), ((15, 0), (15, 45))
 BASE_COST, COSTS = 5.0, (0.0, 2.5, 5.0, 10.0)
 MIN_TRADES = 30

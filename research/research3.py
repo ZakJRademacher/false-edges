@@ -1,6 +1,6 @@
-"""Round 3 research (docs/research-plan-round3.md). Read-only; nothing here trades.
+"""Round 3 research (plans/research-plan-round3.md). Read-only; nothing here trades.
 
-    .venv\\Scripts\\python scripts\\research3.py          (one scoring run, 2001-02-01 to 2015-12-31, QQQ and SPY)
+    .venv\\Scripts\\python research\\research3.py          (one scoring run, 2001-02-01 to 2015-12-31, QQQ and SPY)
 
 Four published multi-day rules, the authors' settings, long calls priced with that day's VXN (QQQ) or VIX (SPY),
 T-bill rate and dividend yield. Nothing after 2015 is scored; a marker file refuses a second run.
@@ -12,7 +12,7 @@ from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import daily_history as dh  # noqa: E402
 import research2 as r2  # noqa: E402

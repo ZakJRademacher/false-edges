@@ -1,9 +1,9 @@
 """Score the two setups over years of QQQ minute bars from Alpaca's free market data.
 
-    .venv\\Scripts\\python scripts\\set_alpaca_keys.py          (once: saves your Alpaca keys)
-    .venv\\Scripts\\python scripts\\alpaca_history.py --start 2016-01
+    .venv\\Scripts\\python research\\set_alpaca_keys.py          (once: saves your Alpaca keys)
+    .venv\\Scripts\\python research\\alpaca_history.py --start 2016-01
 
-Read-only market data; nothing here can trade. Each finished month is saved under history/ (git-ignored),
+Read-only market data; nothing here can trade. Each finished month is saved under data/raw/ (git-ignored),
 so later runs only fetch what's new. Asks for the full consolidated feed and falls back to IEX (one
 exchange) if the free plan refuses it. Holidays and early closes before 2026 are worked out from the data:
 a weekday with no bars was a holiday, and a day whose bars stop before 13:30 closed at 13:00.
@@ -11,6 +11,7 @@ a weekday with no bars was a holiday, and a day whose bars stop before 13:30 clo
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -20,27 +21,24 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import keyring
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 from optbot import market_calendar  # noqa: E402
 from optbot.config import NY  # noqa: E402
 from optbot.types import Bar  # noqa: E402
 
 URL = "https://data.alpaca.markets/v2/stocks/bars"
-CACHE = ROOT / "history"
-KEYRING_SERVICE = "options-bot"
+CACHE = ROOT / "data" / "raw"
 RATE_LIMIT_WAIT_S = 60
 
 
 def load_keys() -> tuple[str, str]:
-    key_id = keyring.get_password(KEYRING_SERVICE, "alpaca-key-id")
-    secret = keyring.get_password(KEYRING_SERVICE, "alpaca-secret-key")
+    """A free Alpaca account's market-data keys, from the environment (never stored in the repo)."""
+    key_id, secret = os.environ.get("ALPACA_KEY_ID"), os.environ.get("ALPACA_SECRET_KEY")
     if not key_id or not secret:
-        raise SystemExit("No Alpaca keys saved. Run: .venv\\Scripts\\python scripts\\set_alpaca_keys.py")
+        raise SystemExit("Set ALPACA_KEY_ID and ALPACA_SECRET_KEY (free Alpaca market-data keys).")
     return key_id, secret
 
 

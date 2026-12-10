@@ -3,7 +3,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("daily_history", ROOT / "scripts" / "daily_history.py")
+spec = importlib.util.spec_from_file_location("daily_history", ROOT / "research" / "daily_history.py")
 dh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dh)
 

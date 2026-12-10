@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "false-edges"
+version = "1.0.0"
+description = "Research case study: testing an options trading bot's rules before funding it"
+requires-python = ">=3.12"
+dependencies = ["tzdata"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["optbot"]
+
+[tool.setuptools.package-data]
+optbot = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

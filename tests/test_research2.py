@@ -1,4 +1,4 @@
-"""Round 2 research pieces (docs/research-plan-round2.md), each checked against hand-worked numbers."""
+"""Round 2 research pieces (plans/research-plan-round2.md), each checked against hand-worked numbers."""
 import importlib.util
 import math
 from datetime import date
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("research2", Path(__file__).resolve().parents[1] / "scripts" / "research2.py")
+spec = importlib.util.spec_from_file_location("research2", Path(__file__).resolve().parents[1] / "research" / "research2.py")
 r2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r2)
 
@@ -111,7 +111,7 @@ def test_periods_never_include_the_sealed_years():
 
 
 # ---- real-option check helpers --------------------------------------------------------------------
-spec_oc = importlib.util.spec_from_file_location("option_check", Path(__file__).resolve().parents[1] / "scripts" / "option_check.py")
+spec_oc = importlib.util.spec_from_file_location("option_check", Path(__file__).resolve().parents[1] / "research" / "option_check.py")
 oc = importlib.util.module_from_spec(spec_oc)
 spec_oc.loader.exec_module(oc)
 

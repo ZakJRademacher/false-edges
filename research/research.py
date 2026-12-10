@@ -1,9 +1,9 @@
-"""Score the v2 rule candidates fixed in docs/research-plan-v2.md. Read-only research; nothing here trades.
+"""Score the v2 rule candidates fixed in plans/research-plan-v2.md. Read-only research; nothing here trades.
 
-    .venv\\Scripts\\python scripts\\research.py                    (training years, all four candidates)
-    .venv\\Scripts\\python scripts\\research.py --held-out M1      (held-out years, ONE candidate, once)
+    .venv\\Scripts\\python research\\research.py                    (training years, all four candidates)
+    .venv\\Scripts\\python research\\research.py --held-out M1      (held-out years, ONE candidate, once)
 
-Uses the months alpaca_history.py cached in history/. The held-out run leaves a marker in history/ and
+Uses the months alpaca_history.py cached in data/raw/. The held-out run leaves a marker in data/raw/ and
 refuses to run a second time, so the held-out years can't be looked at repeatedly.
 """
 import argparse
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import alpaca_history as ah  # noqa: E402
 import replay  # noqa: E402

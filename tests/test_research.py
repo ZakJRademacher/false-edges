@@ -1,4 +1,4 @@
-"""The v2 candidates from docs/research-plan-v2.md, each worked by hand on a made-up day."""
+"""The v2 candidates from plans/research-plan-v2.md, each worked by hand on a made-up day."""
 import importlib.util
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from optbot.config import NY
 from optbot.types import Bar
 
-spec = importlib.util.spec_from_file_location("research", Path(__file__).resolve().parents[1] / "scripts" / "research.py")
+spec = importlib.util.spec_from_file_location("research", Path(__file__).resolve().parents[1] / "research" / "research.py")
 rs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rs)
 

@@ -1,6 +1,6 @@
 """One scorecard for every rule tested, each kind priced one way (read-only; nothing here trades).
 
-    .venv\\Scripts\\python scripts\\scorecard.py          writes docs/scorecard.json
+    .venv\\Scripts\\python research\\scorecard.py          writes results/scorecard.json
 
 This re-derives the published results; it tests nothing new. Each rule is scored on the period its own
 round used, so no held-back data is spent and the sealed 2025-2026 block is never loaded. What changes:
@@ -19,7 +19,7 @@ from statistics import mean, stdev
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import daily_history as dh  # noqa: E402
 import replay  # noqa: E402
@@ -31,13 +31,13 @@ from optbot import config as c  # noqa: E402
 from optbot.market_calendar import session  # noqa: E402
 from optbot.types import Signal  # noqa: E402
 
-OUT = ROOT / "docs" / "scorecard.json"
+OUT = ROOT / "results" / "scorecard.json"
 Z = 1.96
 MULTIPLIERS = (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0)
 SAME_DAY = (date(2016, 1, 1), date(2022, 12, 31))
 LIMIT = date(2024, 12, 31)
 
-# Measured on Robinhood 2026-12-10 (docs/research-summary-2026-12-10.md): next-day contracts $3 median
+# Measured on Robinhood 2026-12-10 (plans/research-summary-2026-12-10.md): next-day contracts $3 median
 # against the $4 assumed; 30-day calls $20 median on a $1,802 premium (1.1%) against the 3% assumed.
 MEASURED_SAME_DAY = 3 / 4
 MEASURED_MULTI_DAY = round((20 / 1802) / r3.SPREAD, 2)

@@ -9,7 +9,7 @@ from optbot import market_calendar
 from optbot.config import NY
 
 spec = importlib.util.spec_from_file_location(
-    "alpaca_history", Path(__file__).resolve().parents[1] / "scripts" / "alpaca_history.py")
+    "alpaca_history", Path(__file__).resolve().parents[1] / "research" / "alpaca_history.py")
 ah = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ah)
 
@@ -101,12 +101,12 @@ def test_installing_never_overrides_a_published_year():
         market_calendar._calendar()["years"].pop("2015")
 
 
-def test_keys_come_from_credential_manager(monkeypatch):
-    store = {("options-bot", "alpaca-key-id"): "id", ("options-bot", "alpaca-secret-key"): "sec"}
-    monkeypatch.setattr(ah.keyring, "get_password", lambda s, k: store.get((s, k)))
+def test_keys_come_from_the_environment(monkeypatch):
+    monkeypatch.setenv("ALPACA_KEY_ID", "id")
+    monkeypatch.setenv("ALPACA_SECRET_KEY", "sec")
     assert ah.load_keys() == ("id", "sec")
-    store.clear()
-    with pytest.raises(SystemExit, match="set_alpaca_keys"):
+    monkeypatch.delenv("ALPACA_SECRET_KEY")
+    with pytest.raises(SystemExit, match="ALPACA_SECRET_KEY"):
         ah.load_keys()
 
 

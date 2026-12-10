@@ -1,7 +1,7 @@
-"""Round 2 research (docs/research-plan-round2.md). Read-only; nothing here trades.
+"""Round 2 research (plans/research-plan-round2.md). Read-only; nothing here trades.
 
-    .venv\\Scripts\\python scripts\\research2.py                       (screening, 2016-2022, all candidates)
-    .venv\\Scripts\\python scripts\\research2.py --validate S1,S3      (2023-2024, at most 3 finalists, once)
+    .venv\\Scripts\\python research\\research2.py                       (screening, 2016-2022, all candidates)
+    .venv\\Scripts\\python research\\research2.py --validate S1,S3      (2023-2024, at most 3 finalists, once)
 
 The sealed final block (2025-2026) is never loaded: LOAD_LIMIT stops every load at 2024-12-31.
 """
@@ -14,7 +14,7 @@ from statistics import NormalDist, mean, stdev
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import replay  # noqa: E402
 import research  # noqa: E402

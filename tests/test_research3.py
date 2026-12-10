@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-spec = importlib.util.spec_from_file_location("research3", ROOT / "scripts" / "research3.py")
+sys.path.insert(0, str(ROOT / "research"))
+spec = importlib.util.spec_from_file_location("research3", ROOT / "research" / "research3.py")
 r3 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r3)
 

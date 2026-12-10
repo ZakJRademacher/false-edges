@@ -5,9 +5,9 @@ from pathlib import Path
 
 from optbot.config import NY
 from optbot.types import Signal, Skip
-from tests.test_trader import FLAT, TREND_UP, bars_for
+from tests.market_paths import FLAT, TREND_UP, bars_for
 
-spec = importlib.util.spec_from_file_location("replay", Path(__file__).resolve().parents[1] / "scripts" / "replay.py")
+spec = importlib.util.spec_from_file_location("replay", Path(__file__).resolve().parents[1] / "research" / "replay.py")
 replay = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(replay)
 

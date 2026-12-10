@@ -1,6 +1,6 @@
 """Does the Black-Scholes model flatter S3? Price its Feb-Dec 2024 trades with REAL option prices from Alpaca.
 
-    .venv\\Scripts\\python scripts\\option_check.py
+    .venv\\Scripts\\python research\\option_check.py
 
 Read-only market data. 2024 was already used for validation, so this spends no sealed data. For each S3
 trade: the call nearest the money, expiring on the Friday nearest 30 days out, priced at 15:55 on the entry
@@ -17,7 +17,7 @@ from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import alpaca_history as ah  # noqa: E402
 import daily_history as dh  # noqa: E402

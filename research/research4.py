@@ -1,7 +1,7 @@
-"""Round 4 research (docs/research-plan-round4.md): selling put spreads. Read-only; nothing here trades.
+"""Round 4 research (plans/research-plan-round4.md): selling put spreads. Read-only; nothing here trades.
 
-    .venv\\Scripts\\python scripts\\research4.py               (one scoring run, 2001-02-01 to 2015-12-31)
-    .venv\\Scripts\\python scripts\\research4.py --confirm P1  (2016-2024, once, only for a rule that passed)
+    .venv\\Scripts\\python research\\research4.py               (one scoring run, 2001-02-01 to 2015-12-31)
+    .venv\\Scripts\\python research\\research4.py --confirm P1  (2016-2024, once, only for a rule that passed)
 
 Each month, the trading day after the monthly expiry, sell one put spread on the next monthly expiry, held to
 expiry. Entry priced by Black-Scholes at that day's VXN (QQQ) or VIX (SPY); the exit is the spread's value at
@@ -14,7 +14,7 @@ from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import daily_history as dh  # noqa: E402
 import research2 as r2  # noqa: E402

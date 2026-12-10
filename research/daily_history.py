@@ -1,9 +1,9 @@
-"""Daily history for research round 3 (docs/research-plan-round3.md). Read-only, free public data.
+"""Daily history for research round 3 (plans/research-plan-round3.md). Read-only, free public data.
 
-    .venv\\Scripts\\python scripts\\daily_history.py        (fetch what's missing, then print the data checks)
+    .venv\\Scripts\\python research\\daily_history.py        (fetch what's missing, then print the data checks)
 
 QQQ, SPY, ^VXN, ^IRX from Yahoo's chart API; VIX from Cboe. Everything stops at 2024-12-31 (LIMIT), so the
-sealed 2025-2026 block is never downloaded. Raw responses are cached in history/daily/ (git-ignored).
+sealed 2025-2026 block is never downloaded. Raw responses are cached in data/raw/daily/ (git-ignored).
 """
 import json
 import sys
@@ -14,7 +14,7 @@ from statistics import median
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / "history" / "daily"
+CACHE = ROOT / "data" / "raw" / "daily"
 NY = ZoneInfo("America/New_York")
 LIMIT = date(2024, 12, 31)
 START_TS, END_TS = 915148800, 1735689600          # 1999-01-01 and 2025-01-01, 00:00 UTC

@@ -1,6 +1,6 @@
-"""Round 5 research (docs/research-plan-round5.md): SPY put calendar spreads. Read-only; nothing here trades.
+"""Round 5 research (plans/research-plan-round5.md): SPY put calendar spreads. Read-only; nothing here trades.
 
-    .venv\\Scripts\\python scripts\\research5.py      (one run, 2009-10-01 to 2024-12-31)
+    .venv\\Scripts\\python research\\research5.py      (one run, 2009-10-01 to 2024-12-31)
 
 Each month, the trading day after the monthly expiry: sell the next monthly put and buy the put two monthly
 expiries later, same strike (SPY close rounded to $1). Exit at the short leg's expiry close. Volatility for
@@ -14,7 +14,7 @@ from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "research"))
 
 import daily_history as dh  # noqa: E402
 import research2 as r2  # noqa: E402
