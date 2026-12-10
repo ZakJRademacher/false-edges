@@ -40,6 +40,13 @@ size of the edge being tested, so free data can't answer it; the round stopped a
 Real option history with bid/ask would settle it: ORATS (2007 on, $199/month, smoothed quotes) or
 HistoricalOptionData.com (2002 on, $1,150 one-off).
 
+## Round 5 (night): SPY calendar spreads
+
+`docs/research-plan-round5.md`. Monthly at-the-money SPY put calendars, priced with Cboe's free 1-, 3- and
+6-month volatility (pricing check: within $3.6 a trade of real 2024 calendars). One run on 2009-10 to 2024-12:
+**both rules lose** (every month −0.063R, range entirely below zero; contango-only −0.049R). Big moves before
+the short leg expires (2018, 2020, 2022) outweigh the quiet months.
+
 ## Real spreads, measured today (read-only)
 
 `scripts/log_spreads.py` records real Robinhood bid-ask spreads into `history/spreads.csv`. The 9:35 run was

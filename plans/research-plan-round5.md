@@ -102,3 +102,18 @@ both legs are overpriced alike. Overstating the debit makes 1R larger, so R valu
   starts in 1999, before VIX3M existed, which would have crashed it).
 - Known limitation, kept as in round 3: Cboe volatility closes are set at 4:15, 15 minutes after SPY's close.
   This touches the C2 filter and both price marks. SPY options also trade until 4:15.
+
+## Results (one run, 2026-12-10; marker history/round5_used.txt, report history/round5_report.txt)
+
+SPY, 2009-10-01 to 2024-12-31, base costs, 95% range at z = 2.24 (the report's failure reasons say "QQQ"
+because round 3's pass-bar function names its first fund that way; here it is SPY):
+
+| Rule | Trades | Won | Avg R (range) | 2009–16 / 2017–24 | Costs ×½ / ×2 | Worst stretch | Verdict |
+|---|---|---|---|---|---|---|---|
+| C1 every month | 182 | 47% | **−0.063 (−0.122 to −0.003)** | −0.059 / −0.066 | −0.024 / −0.135 | Feb–Mar 2020: −0.82, −0.92; 2022 avg −0.17 | FAIL |
+| C2 only in contango | 173 | 48% | −0.049 (−0.108 to +0.009) | −0.060 / −0.040 | −0.012 / −0.120 | 2022 avg −0.17 | FAIL |
+
+**Both fail, and C1 loses money with statistical confidence.** Even at half the costs both are negative. An
+at-the-money calendar loses when SPY moves a lot before the short leg expires (2018, 2020, 2022), and the
+premium collected in quiet months doesn't make up for it. The contango filter helps a little, not enough.
+The model's debit runs ~35% high (pricing check), so real R values would be somewhat *more* negative.
