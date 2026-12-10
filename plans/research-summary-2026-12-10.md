@@ -47,6 +47,14 @@ HistoricalOptionData.com (2002 on, $1,150 one-off).
 **both rules lose** (every month −0.063R, range entirely below zero; contango-only −0.049R). Big moves before
 the short leg expires (2018, 2020, 2022) outweigh the quiet months.
 
+## Independent review and its idea (night)
+
+An independent reviewer went over rounds 1–5: agrees no edge; flagged that 2025–2026 was already scored by the v1
+backtest (corrected above) and a harmless RSI-0 bug (fixed). Its idea, selling a $1-wide 7-day SPY put spread
+the morning after a weak close and closing it the next afternoon, was screened on real 2024 option prices
+(`docs/research-screen-ibs-putspread.md`): +$2.8 a trade before costs (control +$1.4), −$17 after realistic
+costs. **Fails**: four trips across the bid-ask cost far more than a $1 spread earns.
+
 ## Real spreads, measured today (read-only)
 
 `scripts/log_spreads.py` records real Robinhood bid-ask spreads into `history/spreads.csv`. The 9:35 run was

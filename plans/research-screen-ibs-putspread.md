@@ -42,3 +42,16 @@ no better than the control before costs, the signal adds nothing.
 4. Average profit after base costs above zero in both halves (Feb–Jul and Aug–Dec 2024).
 
 One run; settings are not changed afterwards. 2025–2026 is not touched.
+
+## Result (one run, 2026-12-10): FAIL
+
+| | Priced trades | Avg credit | Gross per trade | After $5/crossing | $2.50 / $10 per crossing | Won (after costs) |
+|---|---|---|---|---|---|---|
+| Signal (after IBS < 0.2) | 45 (1 missing) | $41 | **+$2.8** | −$17.2 (−0.236R) | −$7.2 / −$37.2 | 16% |
+| Control (every day) | 204 (16 missing) | $40 | +$1.4 | −$18.6 (−0.259R) | −$8.6 / −$38.6 | 19% |
+
+Fails on costs, in both halves. Before costs the signal does slightly better than the every-day control
+(+$2.8 against +$1.4), which is in the direction the idea predicts but tiny. It breaks even only if each leg
+can be traded for about **$0.70** of slippage, against $5–13 implied by today's real SPY quotes. A $1-wide
+spread earns too little for four trips across the bid-ask. The prices are last trades, not quotes, so each
+trade's gross is noisy; with 45 trades the +$2.8 is not distinguishable from zero either.
