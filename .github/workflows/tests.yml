@@ -1,0 +1,25 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0            # the page's timeline is read from the git history
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e .[test]
+      - name: Unit tests (the reproduction test skips without the data)
+        run: python -m pytest -q
+      - name: The committed page matches a fresh build
+        run: |
+          python tools/build_page.py
+          git diff --exit-code site/index.html

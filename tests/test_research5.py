@@ -73,7 +73,10 @@ def test_period():
     assert r5.PERIOD == (date(2009, 10, 1), date(2024, 12, 31)) and r5.SPLIT == 2016
 
 
-def test_curves_refuse_days_before_the_3_month_index():
+def test_curves_refuse_days_before_the_3_month_index(monkeypatch):
+    starts = {"VIX": date(1990, 1, 2), "VIX3M": date(2009, 9, 18), "VIX6M": date(2008, 1, 2)}
+    fake = {n: {d: 20.0 for d in (s, date(2009, 9, 30), date(2009, 10, 1)) if d >= s} for n, s in starts.items()}
+    monkeypatch.setattr(r5.dh, "load_series", lambda name: fake[name])      # no network, no cache
     with pytest.raises(SystemExit):
         r5.load_curves([date(2005, 1, 3)])
     c = r5.load_curves([date(2009, 10, 1)])

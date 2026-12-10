@@ -129,6 +129,11 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How false edges die: testing an options bot before funding it</title>
 <meta name="description" content="A research case study: {{TESTED}} trading rules, pre-registered tests, held-back data and independent checks. None survived the cost of trading options.">
+<meta property="og:title" content="How false edges die">
+<meta property="og:description" content="{{TESTED}} trading rules, each written down before it ran. None survived the cost of trading options.">
+<meta property="og:image" content="https://zakjrademacher.github.io/false-edges/preview.png">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root { --paper:#fbfaf7; --ink:#1d1d1f; --body:#333; --sub:#6b6b6b; --rule:#ddd8cc; --accent:#8a6d3b;
   --soft:#f3eee3; --grid:#d9d4c7; --zero:#1d1d1f; --range:#9a978f; --gain:#1f6fb2; --loss:#c2410c; }

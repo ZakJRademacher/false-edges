@@ -1,0 +1,21 @@
+# Weekly: download the free daily data and check it against the pinned checksums, so a provider
+# revising its history is noticed. Not run on push: it depends on outside services.
+name: data-check
+on:
+  schedule:
+    - cron: "15 8 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  daily-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - run: python tools/download_data.py
