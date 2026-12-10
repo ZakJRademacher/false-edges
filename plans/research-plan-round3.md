@@ -118,3 +118,27 @@ worst losing streak, worst drawdown, and the 1%/6% spread sensitivity.
 
 Note: this is research code, separate from the bot. It doesn't count toward the bot's line budget, but the
 repo's Python under `optbot/` and `scripts/` is already about 3,300 lines including research scripts.
+
+## Pricing gate result (2026-12-10)
+
+`scripts/option_check.py --vol vxn` on S3's 19 priced 2024 trades: real −$1,013, model −$969 before spread.
+The model is **$2.3 a trade kinder** than real prices (round 2's stand-in: $31.6). Gate ($15) passed.
+
+## Results (one run, 2026-12-10; marker history/round3_used.txt, report history/round3_report.txt)
+
+Average R at a 3% spread, 95% range at z = 2.50, 2001-02-01 to 2015-12-31:
+
+| Rule | QQQ trades | QQQ avg R (range) | 2001–08 / 2009–15 | SPY trades | SPY avg R | 1% / 6% spread (QQQ) | Verdict |
+|---|---|---|---|---|---|---|---|
+| R1 pullback in uptrend | 117 | +0.001 (−0.052 to +0.054) | −0.014 / +0.012 | 99 | −0.005 | +0.021 / −0.027 | FAIL |
+| R2 turn of month | 178 | −0.001 (−0.060 to +0.058) | −0.020 / +0.021 | 178 | −0.004 | +0.019 / −0.029 | FAIL |
+| R3 IBS rebound | 475 | −0.008 (−0.035 to +0.019) | −0.019 / +0.006 | 481 | −0.010 | +0.012 / −0.036 | FAIL |
+| R4 monthly trend | 118 | +0.019 (−0.081 to +0.118) | −0.070 / +0.081 | 121 | +0.022 | +0.039 / −0.010 | FAIL |
+
+**No rule passes.** Every average is within 0.02R of zero on both funds; even at a 1% spread (today's
+Robinhood level) the best is +0.04R, inside the noise. Per the plan, no rule is adjusted and rerun, and the
+sealed 2025–2026 block stays sealed.
+
+What it means: once options are priced with real implied volatility (VXN/VIX, confirmed against real 2024
+prices), buying calls on these signals is a fair bet before costs and a small loser after them. The price
+of an option already includes what these well-known patterns are worth.

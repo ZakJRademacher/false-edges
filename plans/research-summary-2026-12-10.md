@@ -24,6 +24,13 @@ near-the-money contract at QQQ $600, and about $125 for the 1-day contracts the 
 edge of 0.1R on a $50-risk trade is about $5, smaller than those costs. Multi-day trades on 30-day contracts
 make costs a smaller share, which is why S3 got closest.
 
+## Round 3 (afternoon): multi-day rules on 15 unseen years
+
+`docs/research-plan-round3.md`. Four published multi-day rules (round 2's S1-S3 plus a monthly trend rule),
+authors' settings, no tuning, scored once on 2001-2015 QQQ and SPY. Options priced with that day's VXN/VIX,
+which tracks real 2024 option prices within $2.3 a trade. **All four fail**: every average is within 0.02R of
+zero on both funds. Buying calls on well-known signals is about a fair bet once options are priced properly.
+
 ## Real spreads, measured today (read-only)
 
 `scripts/log_spreads.py` records real Robinhood bid-ask spreads into `history/spreads.csv`. The 9:35 run was
