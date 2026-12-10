@@ -90,3 +90,21 @@ def test_periods_never_include_the_sealed_years():
     assert r2.SCREEN == (date(2016, 1, 1), date(2022, 12, 31))
     assert r2.VALIDATE == (date(2023, 1, 1), date(2024, 12, 31))
     assert r2.LOAD_LIMIT == date(2024, 12, 31)
+
+
+# ---- real-option check helpers --------------------------------------------------------------------
+spec_oc = importlib.util.spec_from_file_location("option_check", Path(__file__).resolve().parents[1] / "scripts" / "option_check.py")
+oc = importlib.util.module_from_spec(spec_oc)
+spec_oc.loader.exec_module(oc)
+
+
+def test_occ_symbol():
+    assert oc.occ(date(2024, 3, 15), "call", 430.0) == "QQQ240315C00430000"
+    assert oc.occ(date(2024, 3, 15), "put", 432.5) == "QQQ240315P00432500"
+
+
+def test_friday_near():
+    assert oc.friday_near(date(2024, 3, 15)) == date(2024, 3, 15)      # a Friday
+    assert oc.friday_near(date(2024, 3, 13)) == date(2024, 3, 15)      # Wednesday -> 2 days ahead
+    assert oc.friday_near(date(2024, 3, 17)) == date(2024, 3, 15)      # Sunday -> 2 days back
+    assert oc.friday_near(date(2024, 3, 12)) == date(2024, 3, 15)      # Tuesday: 3 ahead vs 4 back
