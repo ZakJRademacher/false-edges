@@ -52,11 +52,43 @@ def price_at_1555(symbol: str, day: date, keys) -> float | None:
     return bars[-1]["c"] if bars else None
 
 
+def puts_check(keys) -> None:
+    """Round 4's pricing gate: model put-spread credit (one VXN for both legs) against real 2024 last trades."""
+    import research4 as r4
+    vxn, irx, divs = dh.load_series("VXN"), dh.load_series("IRX"), dh.dividends("QQQ")
+    rows = r2.daily(r2.load(date(2024, 1, 1), date(2024, 12, 31)))
+    for rule, (d_s, d_l) in r4.RULES.items():
+        out = []
+        for i, j in r4.schedule(rows):
+            a, exp = rows[i], rows[j]["day"]
+            if a["day"] < FIRST:
+                continue
+            t = (exp - a["day"]).days / 365
+            v, r, q = vxn[a["day"]] / 100, irx[a["day"]] / 100, dh.trailing_yield(divs, a["day"], a["p"])
+            ks, kl = r4.strikes(a["p"], t, v, r, q, d_s, d_l)
+            real = [price_at_1555(occ(exp, "put", k), a["day"], keys) for k in (ks, kl)]
+            if None in real:
+                print(f"  {rule} {a['day']} {ks:.0f}/{kl:.0f}: no trade price, skipped")
+                continue
+            model = [r2.bs_price("put", a["p"], k, t, v, r=r, q=q) for k in (ks, kl)]
+            out.append({"real": (real[0] - real[1]) * 100, "model": (model[0] - model[1]) * 100})
+            print(f"  {rule} {a['day']} -> {exp} {ks:.0f}/{kl:.0f}: real credit ${out[-1]['real']:.0f}, "
+                  f"model ${out[-1]['model']:.0f}")
+        real_avg, model_avg = mean(t["real"] for t in out), mean(t["model"] for t in out)
+        gap = model_avg / real_avg - 1
+        print(f"{rule}: {len(out)} spreads. Average credit real ${real_avg:.0f}, model ${model_avg:.0f} "
+              f"({gap:+.0%}) -> {'FAIL: model flatters the seller, stop' if gap > 0.10 else 'PASS'}\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vol", choices=("realised", "vxn"), default="realised",
                     help="realised: round 2's stand-in fixed at entry; vxn: that day's VXN, plus T-bill rate and dividends")
-    vxn_mode = ap.parse_args().vol == "vxn"
+    ap.add_argument("--puts", action="store_true", help="round 4's put-spread pricing check instead")
+    args = ap.parse_args()
+    if args.puts:
+        return puts_check(ah.load_keys())
+    vxn_mode = args.vol == "vxn"
     if vxn_mode:
         vxn, irx, divs = dh.load_series("VXN"), dh.load_series("IRX"), dh.dividends("QQQ")
     keys = ah.load_keys()

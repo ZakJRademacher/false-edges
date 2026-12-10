@@ -94,3 +94,23 @@ A rule that fails is not adjusted and rerun.
 - `scripts/option_check.py --puts`: the 2024 pricing check above.
 - Tests: third-Friday and holiday expiry dates; credit and 1R by hand; settlement at expiry (above, between
   and below the strikes); costs at expiry only when in the money; the pass bar.
+
+## Pricing check result (2026-12-10): FAIL, round stopped
+
+`scripts/option_check.py --puts`, real QQQ put prices from Alpaca, Feb–Dec 2024. Few strikes trade at 15:55,
+so only 5 of 20 spreads could be priced; a daily-close cross-check (information only) found 4.
+
+| Check | Spreads priced | Model credit vs real |
+|---|---|---|
+| P1, last trade at 15:55 | 4 | real $226, model $291: **+29%** |
+| P2, last trade at 15:55 | 1 | real $104, model $141: **+36%** |
+| Daily close, P1 + P2 | 4 | +13% to +41%, median about +22% |
+
+On all 9 priced spreads the model gave the seller more than the market did. That's skew: out-of-the-money
+puts carry higher implied volatility than VXN (an at-the-money index), so the put you buy for protection
+costs more and the spread pays less. The gate (10%) fails, so **scoring was not run**; the marker was never
+written and 2001–2024 is still unused for selling rules.
+
+A ~25% credit overstatement is about the size of the edge being tested, so a flat-volatility model can't
+answer this question either way. Testing it fairly needs real option prices (full chains with bid and ask)
+for the test years, or a skew model checked against them.
