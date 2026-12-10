@@ -103,7 +103,11 @@ def trades(rule: str, rows, curves, irx, divs) -> list[dict]:
 
 
 def load_curves(days: list[date]) -> dict[date, dict[int, float]]:
+    """Curves for the given days; refuses if any value is missing (VIX3M starts 2009-09-18)."""
     series = [dh.align(days, dh.load_series(n))[0] for n in ("VIX", "VIX3M", "VIX6M")]
+    missing = [d for d in days if any(s[d] is None for s in series)]
+    if missing:
+        raise SystemExit(f"No volatility curve for {len(missing)} days, first {missing[0]}")
     return {d: {n: s[d] / 100 for n, s in zip(NODES, series)} for d in days}
 
 
@@ -133,7 +137,7 @@ def main():
     window = [d for d in days if d >= PERIOD[0]]
     for n in ("VIX", "VIX3M", "VIX6M", "IRX"):
         print(f"{n}: filled {dh.align(window, dh.load_series(n))[1]} of {len(window)} days")
-    curves, irx, divs = load_curves(days), dh.align(days, dh.load_series("IRX"))[0], dh.dividends("SPY")
+    curves, irx, divs = load_curves(window), dh.align(days, dh.load_series("IRX"))[0], dh.dividends("SPY")
     report = []
     for rule in RULES:
         ts = trades(rule, rows, curves, irx, divs)

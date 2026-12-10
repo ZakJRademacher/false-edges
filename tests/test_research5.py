@@ -71,3 +71,10 @@ def test_contango_filter():
 
 def test_period():
     assert r5.PERIOD == (date(2009, 10, 1), date(2024, 12, 31)) and r5.SPLIT == 2016
+
+
+def test_curves_refuse_days_before_the_3_month_index():
+    with pytest.raises(SystemExit):
+        r5.load_curves([date(2005, 1, 3)])
+    c = r5.load_curves([date(2009, 10, 1)])
+    assert set(c[date(2009, 10, 1)]) == {30, 93, 182}

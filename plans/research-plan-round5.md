@@ -95,3 +95,10 @@ kinder** (gate $15). The model's debit is about 35% higher than real ($700 again
 are variance-swap rates, which sit above at-the-money implied volatility. Profit still matches, because
 both legs are overpriced alike. Overstating the debit makes 1R larger, so R values are pulled toward zero
 (cautious in size, neutral in sign).
+
+## Corrections before the run (independent review, nothing scored yet)
+
+- Volatility curves are built only for days in the test period; any missing value stops the run (SPY data
+  starts in 1999, before VIX3M existed, which would have crashed it).
+- Known limitation, kept as in round 3: Cboe volatility closes are set at 4:15, 15 minutes after SPY's close.
+  This touches the C2 filter and both price marks. SPY options also trade until 4:15.
