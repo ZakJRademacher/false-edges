@@ -70,3 +70,24 @@ range includes zero. The average is as high as in screening, but 65 trades is to
 
 **Status:** S3 is the one promising lead: a consistent sign across 2016–2019, 2020–2022 and 2023–2024, but not
 confirmed. The 2025–2026 block is still sealed.
+
+## Real-option check of S3 (2024, no sealed data)
+
+`scripts/option_check.py` priced S3's Feb–Dec 2024 trades with real QQQ option prices from Alpaca: the call
+nearest the money, expiring on the Friday nearest 30 days out, last trade at 15:55. Of 24 trades, 19 had
+prices on both days. Real and model changes have the same sign on all 19 and usually land within $50–100. But
+the model is **too kind by about $30 a trade** (real −$1,013, model −$412 before spread), and real premiums are
+about 8% higher than modelled. This fits implied volatility rising on the down days S3 buys and easing on the
+rebound. Corrected, S3's validated +0.096R (about +$80 on an $832 premium) is closer to **+$50 a trade before
+spread**.
+
+## Round 2b: is S3's effect general? (written before running)
+
+S3 is run **unchanged** (same entry, exit, 30-day 0.50-delta call, $10 spread, volatility stand-in) on three
+other index funds: **SPY, IWM and DIA**, 2016-01-01 to 2024-12-31. No QQQ data from 2025–2026 is used, and
+nothing is tuned.
+
+- **Supports S3:** at least 2 of the 3 funds have an option-result 95% range above zero.
+- **Undermines S3:** 2 or more have an average at or below zero.
+- Anything in between is inconclusive. These funds move together, so this is supporting evidence, not a
+  replacement for the sealed test.
