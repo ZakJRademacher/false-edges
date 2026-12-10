@@ -31,6 +31,15 @@ authors' settings, no tuning, scored once on 2001-2015 QQQ and SPY. Options pric
 which tracks real 2024 option prices within $2.3 a trade. **All four fail**: every average is within 0.02R of
 zero on both funds. Buying calls on well-known signals is about a fair bet once options are priced properly.
 
+## Round 4 (evening): selling put spreads, stopped at the pricing check
+
+`docs/research-plan-round4.md`. Monthly put spreads held to expiry. Before scoring, model credits were checked
+against real 2024 put prices: the model gave the seller about 25% more than the market did on all 9 priced
+spreads (skew: protective puts cost more than an at-the-money volatility index implies). That's about the
+size of the edge being tested, so free data can't answer it; the round stopped and no data was spent.
+Real option history with bid/ask would settle it: ORATS (2007 on, $199/month, smoothed quotes) or
+HistoricalOptionData.com (2002 on, $1,150 one-off).
+
 ## Real spreads, measured today (read-only)
 
 `scripts/log_spreads.py` records real Robinhood bid-ask spreads into `history/spreads.csv`. The 9:35 run was
