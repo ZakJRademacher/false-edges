@@ -1,0 +1,11 @@
+{
+ "source": "Live QQQ option quotes on a retail broker's app, read-only, 0.30-0.55 delta calls and puts",
+ "taken": "2026-12-10 11:39 New York time",
+ "qqq": 641.25,
+ "note": "Round-trip spread = ask - bid, in dollars a contract (100 shares). Commission was $0.",
+ "rows": [
+  {"contracts": "Next-day (what the bot traded)", "expiry": "2026-12-11", "quotes": 21, "median": 3, "low": 2, "high": 5, "median_premium": 489},
+  {"contracts": "7-day", "expiry": "2026-12-17", "quotes": 40, "median": 14, "low": 12, "high": 17, "median_premium": 957},
+  {"contracts": "30-day", "expiry": "2027-01-08", "quotes": 53, "median": 20, "low": 15, "high": 26, "median_premium": 1802}
+ ]
+}
