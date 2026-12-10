@@ -58,11 +58,11 @@ def m2(day: date, bars: list, prev_close: float) -> Signal | None:
     return replace(s, target_distance=None, exit_by=_exit(day)) if isinstance(s, Signal) else None
 
 
-def l1(day: date, bars: list, prev_close: float) -> Signal | None:
-    """Direction of the move from the previous close to close - 30 min, if at least 0.25%."""
+def l1(day: date, bars: list, prev_close: float, threshold: float = c.LATE_THRESHOLD) -> Signal | None:
+    """Direction of the move from the previous close to close - 30 min, if at least `threshold` (0.25%)."""
     entry = session(day)[1] - c.LATE_ENTRY_BEFORE_CLOSE
     ref = _close_at(bars, entry)
-    if ref is None or abs(ref / prev_close - 1) < c.LATE_THRESHOLD:
+    if ref is None or abs(ref / prev_close - 1) < threshold:
         return None
     return Signal("late", "call" if ref > prev_close else "put", entry, ref, ref * c.LATE_STOP, None, _exit(day),
                   {"prev_close": prev_close, "move": ref / prev_close - 1})
