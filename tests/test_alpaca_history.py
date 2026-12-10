@@ -112,7 +112,7 @@ def test_keys_come_from_credential_manager(monkeypatch):
 
 def test_whole_run_on_made_up_months(monkeypatch, tmp_path, capsys):
     """Two January 2024 weeks of synthetic bars through fetch, calendar, replay and scoring."""
-    def fake_fetch(year, month, keys, get=None, sleep=None, feed="sip"):
+    def fake_fetch(year, month, keys, get=None, sleep=None, feed="sip", symbol="QQQ"):
         if (year, month) != (2024, 1):
             return [], "sip"
         out = []
@@ -139,3 +139,9 @@ def test_whole_run_on_made_up_months(monkeypatch, tmp_path, capsys):
     assert (tmp_path / "QQQ-2024-01.json").exists() and (tmp_path / "trades.csv").exists()
     rows = (tmp_path / "trades.csv").read_text().splitlines()
     assert rows[0] == "day,setup,exit,r_qqq,r_option_est" and len(rows) > 1
+
+
+def test_other_funds_use_their_own_symbol():
+    get = FakeGet([(200, {"bars": {"SPY": [raw("2024-01-02T14:30:00Z")]}, "next_page_token": None})])
+    bars, _ = ah.fetch_month(2024, 1, KEYS, get=get, sleep=lambda s: None, symbol="SPY")
+    assert "symbols=SPY" in get.calls[0][0] and len(bars) == 1

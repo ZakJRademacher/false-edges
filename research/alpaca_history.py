@@ -56,13 +56,13 @@ def _http_get(url: str, headers: dict) -> tuple[int, dict]:
 
 
 def fetch_month(year: int, month: int, keys: tuple[str, str], get=_http_get, sleep=time.sleep,
-                feed: str = "sip") -> tuple[list[dict], str]:
-    """Every 1-minute QQQ bar Alpaca has for the month (all sessions), and the feed it came from."""
+                feed: str = "sip", symbol: str = "QQQ") -> tuple[list[dict], str]:
+    """Every 1-minute bar Alpaca has for the month (all sessions), and the feed it came from."""
     end = date(year + (month == 12), month % 12 + 1, 1)
     headers = {"APCA-API-KEY-ID": keys[0], "APCA-API-SECRET-KEY": keys[1]}
     bars, token = [], None
     while True:
-        q = {"symbols": "QQQ", "timeframe": "1Min", "start": f"{date(year, month, 1)}T00:00:00Z",
+        q = {"symbols": symbol, "timeframe": "1Min", "start": f"{date(year, month, 1)}T00:00:00Z",
              "end": f"{end}T00:00:00Z", "limit": 10000, "adjustment": "raw", "feed": feed}
         if token:
             q["page_token"] = token
@@ -71,13 +71,13 @@ def fetch_month(year: int, month: int, keys: tuple[str, str], get=_http_get, sle
             sleep(RATE_LIMIT_WAIT_S)
             continue
         if status == 403 and feed == "sip":
-            return fetch_month(year, month, keys, get, sleep, feed="iex")
+            return fetch_month(year, month, keys, get, sleep, feed="iex", symbol=symbol)
         if status in (401, 403):
             raise SystemExit(f"Alpaca refused the keys ({status}: {body.get('message', '')}). "
                              "Check them and run set_alpaca_keys.py again.")
         if status != 200:
             raise SystemExit(f"Alpaca error {status}: {body}")
-        bars += (body.get("bars") or {}).get("QQQ") or []
+        bars += (body.get("bars") or {}).get(symbol) or []
         token = body.get("next_page_token")
         if not token:
             return bars, feed
@@ -116,12 +116,12 @@ def install_calendar(years: dict[str, dict]) -> None:
         known.setdefault(year, sched)
 
 
-def load_month(year: int, month: int, keys, today: date) -> tuple[list[Bar], str]:
-    path = CACHE / f"QQQ-{year}-{month:02d}.json"
+def load_month(year: int, month: int, keys, today: date, symbol: str = "QQQ") -> tuple[list[Bar], str]:
+    path = CACHE / f"{symbol}-{year}-{month:02d}.json"
     if path.exists():
         cached = json.loads(path.read_text())
         return [Bar(datetime.fromisoformat(t), o, h, low, c, v) for t, o, h, low, c, v in cached["bars"]], cached["feed"]
-    raw, feed = fetch_month(year, month, keys)
+    raw, feed = fetch_month(year, month, keys, symbol=symbol)
     bars = parse_bars(raw)
     if (year, month) < (today.year, today.month):  # only finished months are kept
         CACHE.mkdir(exist_ok=True)

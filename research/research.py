@@ -83,14 +83,14 @@ def l2(day: date, bars: list, prev_close: float) -> Signal | None:
 CANDIDATES = {"M1": lambda d, b, p: m1(d, b), "M2": m2, "L1": l1, "L2": l2}
 
 
-def load_days(start: date, end: date) -> dict:
+def load_days(start: date, end: date, symbol: str = "QQQ") -> dict:
     """Regular-hours bars by day from the cached months (fetching any month not yet cached)."""
     by_day, keys = {}, None
     y, m = start.year, start.month
     while (y, m) <= (end.year, end.month):
-        if not (ah.CACHE / f"QQQ-{y}-{m:02d}.json").exists() and keys is None:
+        if not (ah.CACHE / f"{symbol}-{y}-{m:02d}.json").exists() and keys is None:
             keys = ah.load_keys()
-        for b in ah.load_month(y, m, keys, date.today())[0]:
+        for b in ah.load_month(y, m, keys, date.today(), symbol)[0]:
             by_day.setdefault(b.t.date(), []).append(b)
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     ah.install_calendar(ah.infer_calendar(by_day))
