@@ -54,7 +54,7 @@ Data checks before any rule is scored:
 | Id | Rule | Exit |
 |---|---|---|
 | R1 | RSI(2) < 10 and close above its 200-day average (Connors & Alvarez 2008) | Close above the 5-day average, or after 10 trading days |
-| R2 | Turn of the month (Lakonishok & Smidt 1988): buy at the close two trading days before month end | Close of the 3rd trading day of the new month |
+| R2 | Turn of the month (Lakonishok & Smidt 1988): buy at the close of the day before the month's last trading day | Close of the 3rd trading day of the new month |
 | R3 | Internal bar strength (close − low)/(high − low) < 0.2 (Pagonidis 2013) | First close with IBS > 0.8, or after 5 trading days |
 | R4 | Trend (Faber 2007): at the last close of a month, close above the 10-month average of month-end closes | Last close of the next month (re-entered if the signal still holds) |
 
@@ -81,6 +81,16 @@ open is ignored.
 **Pricing check before the run:** round 2's real-option check (S3's 2024 trades against real Alpaca option
 prices) is rerun with this pricing. If the model is still more than $15 a trade too kind on average, stop
 and report; the round doesn't run.
+
+## Corrections before the run (after an independent code review, nothing scored yet)
+
+- R2's wording was ambiguous ("two trading days before month end"). The plan also says R1–R3 are round 2's
+  rules unchanged, and round 2 buys at the close of the day before the month's last trading day. That
+  governs; the table now says so.
+- The dividend yield is recomputed at exit (as in the pricing gate), not frozen at entry.
+- Known limitation, kept: VIX and VXN closing values are set at 4:15 New York time, 15 minutes after QQQ and
+  SPY close. Entry prices therefore use 15 minutes of later volatility. The signals use only fund prices, and
+  QQQ and SPY options also traded until 4:15, so the effect is small and has no consistent direction.
 
 ## Pass bar (all must hold, using the 3% spread)
 
