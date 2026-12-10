@@ -85,21 +85,21 @@ def trades(symbol: str, rule: str, rows: list[dict], vol: dict, irx: dict, divs:
     return out
 
 
-def _halves(ts):
-    return (mean([t["r"] for t in ts if t["day"].year <= 2008] or [float("nan")]),
-            mean([t["r"] for t in ts if t["day"].year >= 2009] or [float("nan")]))
+def _halves(ts, split: int = 2008):
+    return (mean([t["r"] for t in ts if t["day"].year <= split] or [float("nan")]),
+            mean([t["r"] for t in ts if t["day"].year > split] or [float("nan")]))
 
 
-def verdict(qqq: list[dict], spy: list[dict]) -> tuple[bool, list[str]]:
+def verdict(qqq: list[dict], spy: list[dict], z: float = Z, split: int = 2008) -> tuple[bool, list[str]]:
     """The pass bar from the plan; returns (passed, reasons it failed)."""
     why = []
     if len(qqq) < MIN_TRADES:
         why.append(f"{len(qqq)} QQQ trades (< {MIN_TRADES})")
-    if len(qqq) > 1 and r2.interval([t["r"] for t in qqq], Z)[1] <= 0:
-        why.append(f"QQQ range reaches zero at z = {Z}")
+    if len(qqq) > 1 and r2.interval([t["r"] for t in qqq], z)[1] <= 0:
+        why.append(f"QQQ range reaches zero at z = {z}")
     if not spy or mean(t["r"] for t in spy) <= 0:
         why.append("SPY average not above zero")
-    h = _halves(qqq)
+    h = _halves(qqq, split)
     if not all(x > 0 for x in h):        # nan > 0 is False: an empty half fails
         why.append(f"a QQQ half not above zero ({h[0]:+.3f} / {h[1]:+.3f})")
     return not why, why
