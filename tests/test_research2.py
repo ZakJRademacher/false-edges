@@ -30,6 +30,24 @@ def test_strike_for_delta_inverts_delta():
         assert r2.bs_delta(kind, 600, k, 30 / 365, 0.2) == pytest.approx(d, abs=1e-9)
 
 
+def test_bs_hull_with_rate():
+    # Hull, Options, Futures and Other Derivatives, Black-Scholes example: c = 4.76, p = 0.81
+    assert r2.bs_price("call", 42, 40, 0.5, 0.2, r=0.10) == pytest.approx(4.7594, abs=1e-3)
+    assert r2.bs_price("put", 42, 40, 0.5, 0.2, r=0.10) == pytest.approx(0.8086, abs=1e-3)
+
+
+def test_put_call_parity_with_dividends():
+    s, k, t, v, r, q = 100, 95, 0.25, 0.3, 0.05, 0.02
+    lhs = r2.bs_price("call", s, k, t, v, r=r, q=q) - r2.bs_price("put", s, k, t, v, r=r, q=q)
+    assert lhs == pytest.approx(s * math.exp(-q * t) - k * math.exp(-r * t), abs=1e-9)
+
+
+def test_strike_for_delta_round_trip_with_rq():
+    for kind, d in (("call", 0.60), ("put", -0.40)):
+        k = r2.strike_for_delta(kind, 300, 45 / 365, 0.25, abs(d), r=0.05, q=0.02)
+        assert r2.bs_delta(kind, 300, k, 45 / 365, 0.25, r=0.05, q=0.02) == pytest.approx(d, abs=1e-9)
+
+
 def test_independent_decay_figure_for_a_seven_day_option():
     # Independent check: an ATM 7-day option at S = 600, 20% loses about $47 a contract per calendar day
     one_day = (r2.bs_price("call", 600, 600, 7 / 365, 0.2) - r2.bs_price("call", 600, 600, 6 / 365, 0.2)) * 100

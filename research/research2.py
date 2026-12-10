@@ -33,30 +33,33 @@ SPREAD_SWING, SPREADS_SENS = 10.0, (4.0, 30.0)
 DAYS_TO_EXPIRY, SWING_DELTA = 30, 0.50
 
 
-# ---- Black-Scholes with r = 0 ---------------------------------------------------------------------
-def _d1(s, k, t, v):
-    return (math.log(s / k) + v * v * t / 2) / (v * math.sqrt(t))
+# ---- Black-Scholes (r = interest, q = dividend yield; both 0 in round 2) ----------------------------
+def _d1(s, k, t, v, r=0.0, q=0.0):
+    return (math.log(s / k) + (r - q + v * v / 2) * t) / (v * math.sqrt(t))
 
 
-def bs_price(kind: str, s: float, k: float, t: float, v: float) -> float:
+def bs_price(kind: str, s: float, k: float, t: float, v: float, r: float = 0.0, q: float = 0.0) -> float:
     if t <= 0:
         return max(s - k, 0.0) if kind == "call" else max(k - s, 0.0)
-    d1 = _d1(s, k, t, v)
+    d1 = _d1(s, k, t, v, r, q)
     d2 = d1 - v * math.sqrt(t)
+    fs, fk = s * math.exp(-q * t), k * math.exp(-r * t)
     if kind == "call":
-        return s * N.cdf(d1) - k * N.cdf(d2)
-    return k * N.cdf(-d2) - s * N.cdf(-d1)
+        return fs * N.cdf(d1) - fk * N.cdf(d2)
+    return fk * N.cdf(-d2) - fs * N.cdf(-d1)
 
 
-def bs_delta(kind: str, s: float, k: float, t: float, v: float) -> float:
-    d = N.cdf(_d1(s, k, t, v))
-    return d if kind == "call" else d - 1
+def bs_delta(kind: str, s: float, k: float, t: float, v: float, r: float = 0.0, q: float = 0.0) -> float:
+    d = N.cdf(_d1(s, k, t, v, r, q))
+    return math.exp(-q * t) * (d if kind == "call" else d - 1)
 
 
-def strike_for_delta(kind: str, s: float, t: float, v: float, delta: float) -> float:
+def strike_for_delta(kind: str, s: float, t: float, v: float, delta: float,
+                     r: float = 0.0, q: float = 0.0) -> float:
     """Strike whose delta is +delta (call) or -delta (put)."""
-    z = N.inv_cdf(delta if kind == "call" else 1 - delta)
-    return s * math.exp(-z * v * math.sqrt(t) + v * v * t / 2)
+    a = delta * math.exp(q * t)
+    z = N.inv_cdf(a if kind == "call" else 1 - a)
+    return s * math.exp(-z * v * math.sqrt(t) + (r - q + v * v / 2) * t)
 
 
 # ---- indicators -----------------------------------------------------------------------------------
