@@ -23,6 +23,10 @@ pricing and data conventions (not from this code), recomputed from the raw files
 the committed `results/scorecard.json` exactly (only a label changed). `tests/test_reproduce.py` repeats
 that check whenever the data is present. All 880 data files match `data/checksums.json`.
 
+**Clean clone.** A fresh clone, with every file downloaded again from Yahoo, Cboe and Alpaca (about 11
+minutes), matched all 880 checksums; `research/scorecard.py` then rewrote `results/scorecard.json` with no
+difference, and all 130 tests passed.
+
 **Page.** Built from the scorecard and git history; the slider at 0×, 1× and 2× matches the stored values;
 checked on desktop and phone widths, light and dark. Colours pass a colour-blind separation check (the
 first draft's green and red did not).
