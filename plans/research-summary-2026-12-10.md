@@ -24,19 +24,37 @@ near-the-money contract at QQQ $600, and about $125 for the 1-day contracts the 
 edge of 0.1R on a $50-risk trade is about $5, smaller than those costs. Multi-day trades on 30-day contracts
 make costs a smaller share, which is why S3 got closest.
 
-## Running today (read-only)
+## Real spreads, measured today (read-only)
 
-`scripts/log_spreads.py` records real Robinhood bid-ask spreads at 9:35, 10:00, 15:30 and 15:55 New York time,
-into `history/spreads.csv`. This settles the one big unknown: my $4-per-contract guess, or The reviewer's ~$30.
+`scripts/log_spreads.py` records real Robinhood bid-ask spreads into `history/spreads.csv`. The 9:35 run was
+lost to a network drop (the logger now opens a fresh session per snapshot and retries). Snapshots at 11:39,
+13:00, 15:30 and 15:55 New York time.
+
+Round-trip spread (ask − bid, $ a contract) for 0.30–0.55-delta QQQ calls and puts at 11:39, QQQ $641:
+
+| Contracts | Expiry | Quotes | Median | Range | Median premium |
+|---|---|---|---|---|---|
+| Bot's (next day) | 2026-12-11 | 21 | $3 | $2–5 | $489 |
+| 7-day | 2026-12-17 | 40 | $14 | $12–17 | $957 |
+| 30-day (S3's) | 2027-01-08 | 53 | $20 | $15–26 | $1,802 |
+
+What it settles:
+- **Intraday:** my $4 guess was fair, even slightly cautious. The reviewer's ~$30 is far too high for the bot's
+  contracts. So the intraday ideas failed on time decay, not on spreads. The conclusion stands.
+- **S3:** the real spread is about $20, not the $10 the model used. That costs about 0.01R more a trade, and
+  S3 already failed its validation test. This doesn't rescue it.
+- **The two problems add up.** The real-option check's ~$30 gap was measured before any spread. It comes from
+  implied volatility rising on the down days S3 buys and easing on the rebound. The extra $10 of spread is on
+  top of that. Real-world S3 is about +$40 a trade on an ~$830 premium (about +0.05R), well inside the noise.
+
+Afternoon snapshots (15:30, 15:55): _pending_.
 
 ## Decisions for Zak (my recommendation first)
 
 1. **Keep the sealed 2025–2026 data for now.** S3's evidence is too weak to be worth spending the only clean
    test on it.
-2. **Read the spread numbers this afternoon.**
-   - If real spreads on the bot's contracts are about $4 or less, the cost model was fair and the conclusion
-     stands.
-   - If they're much higher, options at this account size are a dead end for short-term rules.
+2. **Spreads are settled (above):** the bot's contracts cost about $3 to cross, so the cost model was fair and
+   the conclusion stands. Short-term option buying loses to time decay, not to spreads.
 3. **A different kind of idea, if you want to keep going:** selling options (defined-risk put spreads) to
    collect the volatility premium, the best-documented edge in options. It can't be tested honestly with
    what we have: it needs real implied-volatility history (a paid data set), and Robinhood options approval
