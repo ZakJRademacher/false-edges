@@ -1,7 +1,8 @@
 # Decision memo: don't fund the bot
 
 **Decision.** The options bot stays unfunded. None of the 17 rules tested, including the bot's own two,
-showed an edge after the cost of trading options, and none did with the bid-ask spread set to zero.
+showed a result that could be told apart from luck after the cost of trading options, and none did with
+the bid-ask spread set to zero.
 
 **Why.**
 - The bot's own rules lose about 0.16 to 0.23 of every dollar risked once time decay is counted (QQQ

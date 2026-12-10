@@ -3,8 +3,9 @@
 ## What one record is
 
 One **trade**: a rule's entry signal, the option bought (or spread opened) at that moment, and its exit.
-Rules hold one trade at a time. Results are in **R**: the trade's profit or loss divided by the most it
-could lose as planned at entry. R makes trades of different sizes comparable; +0.05 means five cents
+Rules hold one trade at a time. Results are in **R**: the trade's profit or loss divided by the risk
+planned at entry (for multi-day calls, the premium plus spread, the most they can lose; for same-day
+trades, the loss at the stop, which a price gap can exceed). R makes trades of different sizes comparable; +0.05 means five cents
 gained per dollar risked, on average.
 
 ## The three pricing methods (one per kind of rule)
@@ -18,16 +19,20 @@ gained per dollar risked, on average.
 Time decay is not a trading cost: the cost slider on the page and the scorecard's multipliers scale only
 the bid-ask spread.
 
-**Model checks before scoring.** The multi-day model was compared with real 2024 QQQ option prices: it
-tracks them within about $2.3 a trade. An earlier model that used recent price swings instead of the
-volatility index was about $31.6 a trade too generous and was replaced. The calendar model was within
-$3.6 a trade of real 2024 calendars. A flat-volatility model for selling put spreads overstated the seller's
+**Model checks against real prices.** The multi-day model was compared with real 2024 QQQ option prices on
+19 trades: on average it was $2.3 a trade more generous than the market (pass bar $15). That is an average,
+not a bound on any single trade. An earlier model that used recent price swings instead of the volatility
+index was $31.6 a trade too generous; that check came after round 2 had been scored, and the model was
+replaced. The calendar model, on 7 real 2024 calendars, averaged $3.6 a trade more generous, but priced
+the calendar's cost (debit) about 35% too high, so real results in R would be somewhat more negative. A flat-volatility model for selling put spreads overstated the seller's
 credit by about 25% and the round was stopped (plans/research-plan-round4.md).
 
 ## The range
 
 Each rule's 95% range is mean ± 1.96 × sample standard deviation / √n. A range that includes zero can't be
-told apart from a rule with no edge. The pass bars written in each plan were stricter: a wider range for
+told apart from a rule with no edge. The range treats trades as independent; results cluster in time
+(2008, 2020, 2022), so the true uncertainty is somewhat wider. With 14 rules, one range above zero by luck
+would not have been surprising; none was. The pass bars written in each plan were stricter: a wider range for
 testing several rules at once (z = 2.50 for four rules, 2.24 for two), at least 60 trades, both halves of
 the period positive and, for multi-day rules, agreement on SPY.
 
@@ -53,6 +58,16 @@ lower (−0.226 and −0.155) than in the first backtest, which ignored decay (�
 "Measured today" on the page applies 0.75× to same-day rules ($3 median spread against the $4 assumed) and
 0.37× to multi-day rules (1.1% of the premium against the 3% assumed), from live quotes on 2026-12-10
 (results/measured_spreads.json). Spreads for the calendar legs were not measured; those rules stay at 1×.
+
+## Known timing shortcuts
+
+Left as they were run, and disclosed here because they would matter for a rule that passed:
+
+- Daily rules decide and trade at the fund's 4:00 pm close using that day's volatility index close, which
+  is set at 4:15 pm; exits are priced the same way.
+- The calendar rule C2 decides on that day's VIX and VIX3M closes, also set after the fund's close.
+- The put-spread screen picks strikes from the 9:45 am price but can take its entry price from bars
+  between 9:30 and 9:45.
 
 ## What the data can't show
 

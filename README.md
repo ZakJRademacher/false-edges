@@ -25,10 +25,10 @@ showing: how each idea was tested, and how the one promising result shrank at ev
 | Multi-day ideas | 4 | QQQ 2001–2015, daily | +0.019 | No |
 | Option spreads | 2 | SPY 2009–2024, daily | −0.049 | No |
 
-- **Same-day rules lose mostly to time decay.** A small, real intraday pattern in the fund is worth less
-  than the value an option loses while you hold it.
-- **Multi-day rules are a fair bet.** Priced with that day's volatility index, which tracks real 2024
-  option prices within about $2 a trade, every average sits within a few cents of zero.
+- **Same-day rules lose to time decay and the spread together.** With the spread removed, the best three
+  average about +0.05 a dollar, still inside what luck produces.
+- **Multi-day rules are a fair bet.** Priced with that day's volatility index (on 19 real 2024 trades the
+  model averaged $2.3 a trade on the generous side), every average sits within a few cents of zero.
 - **The one that looked promising** (buy after a weak close, sell the bounce) went from **+0.096** in its
   validation run to **+0.029** once the options were priced properly, and **−0.008** on fifteen years it had
   never seen. After a down day options are expensive; the buyer pays that fear premium and loses it on the
@@ -44,11 +44,12 @@ test honestly and was not scored.
 
 ## How the research was run
 
-- **Written down before it ran.** Each round's plan (rules, years, cost model, pass bar) was committed
-  before its results. A marker file allows one scoring run. 2025–2026 stays sealed for every rule from
-  rounds 1–5. [The timeline is on the page.](https://zakjrademacher.github.io/false-edges/#h-method)
-- **Models checked before use.** Each option-pricing model was compared with real 2024 option prices before
-  any rule was scored with it. Two failed that check and were fixed or the round was stopped.
+- **Written down before it ran.** From round 1 on, each round's plan (rules, years, cost model, pass bar)
+  was committed before its results; the first backtest tested the bot's rules as built. One-time runs
+  leave a marker that refuses a second run. 2025–2026 stays sealed for every rule from rounds 1–5. [The timeline is on the page.](https://zakjrademacher.github.io/false-edges/#h-method)
+- **Models checked against real prices.** From round 3 on, each option-pricing model was compared with real
+  2024 option prices before any rule was scored with it. Round 2's model was checked after its run, failed,
+  and was replaced; round 4's failed and the round was stopped.
 - **One method per kind of rule.** [`research/scorecard.py`](research/scorecard.py) re-derives every
   published result on its own round's years, with one pricing method per kind of rule and one 95% range.
 - **Independent recomputation.** The multi-day and calendar figures were recomputed by a separate program,
@@ -63,12 +64,14 @@ Python 3.12 or later. Yahoo and Cboe need no account; Alpaca's minute and option
 
 ```
 python -m venv .venv
-.venv/bin/pip install -e .[test]            # Windows: .venv\Scripts\pip
-python tools/download_data.py --all         # fetches to data/raw/ and checks every checksum
-python research/scorecard.py                # rewrites results/scorecard.json
-python -m pytest -q                         # includes the exact-match reproduction test
-python tools/build_page.py                  # rebuilds site/index.html
+.venv/bin/python -m pip install -e .[test]       # Windows: .venv\Scripts\python
+.venv/bin/python tools/download_data.py --all    # fetches to data/raw/, checks every checksum
+.venv/bin/python -m pytest -q                    # reruns the scorecard; must match results/scorecard.json
+.venv/bin/python research/scorecard.py           # optional: rewrites the results; git diff shows changes
+.venv/bin/python tools/build_page.py             # rebuilds site/index.html
 ```
+
+The reproduction test compares every number with a relative tolerance of 1e-9 (floating-point noise only).
 
 Without an Alpaca key, `python tools/download_data.py` fetches and checks the daily data only; the
 multi-day and calendar rounds (`research/research3.py`, `research/research5.py`) then run, but the

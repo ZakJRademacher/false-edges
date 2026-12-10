@@ -128,9 +128,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How false edges die: testing an options bot before funding it</title>
-<meta name="description" content="A research case study: {{TESTED}} trading rules, pre-registered tests, held-back data and independent checks. None survived the cost of trading options.">
+<meta name="description" content="A research case study: {{TESTED}} trading rules, pre-registered tests, held-back data and independent checks. None could be told apart from luck once trading costs were counted.">
 <meta property="og:title" content="How false edges die">
-<meta property="og:description" content="{{TESTED}} trading rules, each written down before it ran. None survived the cost of trading options.">
+<meta property="og:description" content="{{TESTED}} trading rules, each written down before it ran. None could be told apart from luck once trading costs were counted.">
 <meta property="og:image" content="https://zakjrademacher.github.io/false-edges/preview.png">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -192,7 +192,7 @@ footer { border-top:1px solid var(--rule); margin-top:60px; padding-top:16px; fo
 <header>
 <div class="kick">Research case study</div>
 <h1>How false edges die</h1>
-<p class="dek">I built a bot to trade QQQ options, then tried to prove it worked before risking a dollar. {{TESTED}} rules, six rounds of tests and {{TRADES}} simulated trades later, none beat a coin flip once the cost of trading was counted, and none did even with the bid-ask spread set to zero.</p>
+<p class="dek">I built a bot to trade QQQ options, then tried to prove it worked before risking a dollar. {{TESTED}} rules, six rounds of tests and {{TRADES}} simulated trades later, none could be told apart from a coin flip once the cost of trading was counted. Not even with the bid-ask spread set to zero.</p>
 <div class="stats" role="list">
  <div role="listitem"><b>{{TESTED}}</b><span>rules tested</span></div>
  <div role="listitem"><b>{{TRADES}}</b><span>simulated trades</span></div>
@@ -210,9 +210,9 @@ footer { border-top:1px solid var(--rule); margin-top:60px; padding-top:16px; fo
  <label for="cost">Bid-ask cost</label>
  <input type="range" id="cost" min="0" max="2" step="0.05" value="1" aria-describedby="cost-out">
  <output id="cost-out" for="cost">as assumed in each test</output>
- <button type="button" id="measured">Use spreads measured today</button>
+ <button type="button" id="measured">Use spreads measured 10 Dec 2026</button>
 </div>
-<p class="note">The slider scales each test's assumed bid-ask spread from free (0×) to double (2×). Time decay stays: no broker can waive it. "Measured today" sets same-day rules to 0.75× and multi-day rules to 0.37× of what each test assumed, from live quotes; the spreads rules keep their assumption (not measured).</p>
+<p class="note">The slider scales each test's assumed bid-ask spread from free (0×) to double (2×); between the levels the scorecard stores (0, 0.25, 0.5, 0.75, 1, 1.5, 2×) the chart interpolates, so in-between values are estimates. Time decay stays: no broker can waive it. "Measured" sets same-day rules to 0.75× and multi-day rules to 0.37× of what each test assumed, from live quotes on 10 December 2026; the spreads rules keep their assumption (not measured).</p>
 <details><summary>Show the numbers as a table</summary><div class="scroll">{{RULES_TABLE}}</div></details>
 <p>{{SCORED}} rules were scored. {{NOT_SCORED}} more were stopped or screened before a full run:</p>
 <ul class="plain">{{NOT_SCORED_LIST}}</ul>
@@ -220,7 +220,7 @@ footer { border-top:1px solid var(--rule); margin-top:60px; padding-top:16px; fo
 
 <section aria-labelledby="h-method">
 <h2 id="h-method">Written down before it ran</h2>
-<p>Ten years of history is enough to find a pattern in anything. Try enough variations and one will look brilliant by luck. So every round followed the same routine: write the plan first (the rules, the years, the cost model and the bar a rule had to clear), commit it, then run it once. A marker file stops a second run. The most recent years (2025–2026) stayed sealed for every rule from rounds 1 to 5.</p>
+<p>Ten years of history is enough to find a pattern in anything. Try enough variations and one will look brilliant by luck. So from round 1 on, every round followed the same routine: write the plan first (the rules, the years, the cost model and the bar a rule had to clear), commit it, then run it once. The one-time runs leave a marker file that refuses a second run. (The first backtest tested the bot's rules as built, so it had no separate plan.) The most recent years (2025–2026) stayed sealed for every rule from rounds 1 to 5.</p>
 <p>Each plan's commit lands before its results:</p>
 <div class="tl">{{TIMELINE}}</div>
 <p class="note">Commit times come from my own machine (Mountain Time), so they show order and intent rather than proof. The harder evidence is in the plans themselves: each states its pass bar before the result is recorded beneath it.</p>
@@ -228,7 +228,7 @@ footer { border-top:1px solid var(--rule); margin-top:60px; padding-top:16px; fo
 
 <section aria-labelledby="h-s3">
 <h2 id="h-s3">The one that looked promising</h2>
-<p>One rule kept looking good: <b>buy after a weak close, sell the bounce</b>. It passed its first test at {{S3_FIRST}} a dollar risked, and its validation came out even better at {{S3_VALID}}. Then each independent check took a bite.</p>
+<p>One rule kept looking good: <b>buy after a weak close, sell the bounce</b>. It passed its first test at {{S3_FIRST}} a dollar risked, and its validation came out even better at {{S3_VALID}}. Then the independent checks came in, in the order they were run, and none backed it up.</p>
 <div class="chart"><svg id="story" role="img" aria-label="The weak-close rule's result at each check, falling towards zero"></svg></div>
 <div class="callout"><p>The rebound was real in the fund itself. But after a down day options are expensive, because fear is high, and they get cheaper as the price recovers. A buyer pays that fear premium on the way in and loses it on the way out. Pricing the options with the market's own fear gauge instead of recent price swings cut the result from {{S3_VALID}} to {{S3_REPRICED}}; on fifteen years it had never seen, it came out at {{S3_LAST}}.</p></div>
 <details><summary>Show the numbers as a table</summary><div class="scroll">{{STORY_TABLE}}</div></details>
@@ -239,13 +239,13 @@ footer { border-top:1px solid var(--rule); margin-top:60px; padding-top:16px; fo
 <p>A stock-market pattern worth a tenth of a percent is real money for a fund. Traded through options it meets two costs a fund doesn't pay. <b>Time decay:</b> an option loses value every day just by getting closer to expiry, whether or not the price moves. <b>The bid-ask spread:</b> you buy at the higher price and sell at the lower one, so every round trip starts in a hole.</p>
 <p><b>Commission-free isn't cost-free.</b> My broker charges no commission on options, and that never mattered here: the spread is the market's price for trading right now, and no broker can waive it. I measured it on live quotes ({{SPREADS_TAKEN}}):</p>
 <div class="scroll">{{SPREADS_TABLE}}</div>
-<p>The same-day rules failed mostly on time decay; the multi-day rules came within luck of zero before any spread at all. Costs turned break-even into a loss. They didn't hide an edge.</p>
+<p>The same-day rules lose to time decay and the spread together: with the spread removed, the best three average about +0.05 a dollar, still inside what luck produces. The multi-day rules came within luck of zero before any spread at all. Costs turned break-even into a loss. They didn't hide an edge.</p>
 </section>
 
 <section aria-labelledby="h-wrong">
 <h2 id="h-wrong">What I got wrong, and fixed</h2>
 <ul class="plain">
- <li><b>A pricing model that was too kind.</b> My first multi-day model priced options from recent price swings. Checked against real 2024 option prices it was about $30 a trade too generous to the rule. The replacement uses that day's volatility index and tracks real prices within about $2 a trade.</li>
+ <li><b>A pricing model that was too kind.</b> My first multi-day model priced options from recent price swings. Checked against real 2024 option prices it was about $30 a trade too generous to the rule. The replacement uses that day's volatility index; on 19 real 2024 trades it averaged $2.3 a trade on the generous side.</li>
  <li><b>Selling insurance looked better than it was.</b> Pricing put spreads with one volatility for every strike gave the seller about 25% more than the market did, because protective puts carry extra fear (skew). That was about the size of the edge being tested, so I stopped the round instead of scoring it.</li>
  <li><b>A claim about sealed data.</b> I called 2025–2026 "never loaded". An independent review pointed out that the first backtest of the bot's own rules had already used it. The seal now applies, accurately, to the rules from rounds 1 to 5.</li>
  <li><b>A chart that mixed methods.</b> A draft of this page put results from two pricing models on one axis, which made one rule look better than it was. Every rule here is priced one way for its kind.</li>
@@ -262,14 +262,14 @@ footer { border-top:1px solid var(--rule); margin-top:60px; padding-top:16px; fo
 <ul class="plain">
  <li>Every figure on this page is read from <code>results/scorecard.json</code>, written by <code>research/scorecard.py</code>. A test reruns it from the raw data and requires an exact match.</li>
  <li>The multi-day and calendar figures were recomputed by a separate program, written only from a written description of the rules, and matched to three decimals.</li>
- <li>Option models were checked against real 2024 option prices before any rule was scored with them.</li>
+ <li>From round 3 on, each option model was checked against real 2024 option prices before any rule was scored with it. Round 2's model was checked afterwards, failed, and was replaced.</li>
  <li>The free data (Yahoo, Cboe, Alpaca) is not redistributed. It is pinned by checksum, so a rerun on changed data fails loudly instead of quietly giving new numbers.</li>
 </ul>
 <h3>Reproduce it</h3>
-<pre>python -m venv .venv &amp;&amp; .venv/bin/pip install -e .[test]
-python tools/download_data.py --all     # Alpaca parts need a free key
-python research/scorecard.py
-python -m pytest -q</pre>
+<pre>python -m venv .venv
+.venv/bin/python -m pip install -e .[test]
+.venv/bin/python tools/download_data.py --all   # Alpaca parts need a free key
+.venv/bin/python -m pytest -q                   # reruns the scorecard, requires a match</pre>
 </section>
 
 <footer>Code under the MIT licence. Data belongs to its providers. Not trading advice. <a href="{{REPO}}">{{REPO}}</a></footer>
@@ -364,7 +364,7 @@ python -m pytest -q</pre>
   }
 
   function label() {
-    if (mode === "measured") { out.textContent = "spreads measured today"; return; }
+    if (mode === "measured") { out.textContent = "spreads measured 10 Dec 2026"; return; }
     var k = +slider.value;
     out.textContent = k === 1 ? "as assumed in each test" : k === 0 ? "zero (free trading)" : k.toFixed(2) + "× the assumed cost";
   }
