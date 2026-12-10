@@ -126,3 +126,9 @@ def test_friday_near():
     assert oc.friday_near(date(2024, 3, 13)) == date(2024, 3, 15)      # Wednesday -> 2 days ahead
     assert oc.friday_near(date(2024, 3, 17)) == date(2024, 3, 15)      # Sunday -> 2 days back
     assert oc.friday_near(date(2024, 3, 12)) == date(2024, 3, 15)      # Tuesday: 3 ahead vs 4 back
+
+
+def test_s1_keeps_an_rsi_of_zero(monkeypatch):
+    rows = [{"day": None, "close": 100.0 + i, "p": 100.0 + i} for i in range(200)]
+    monkeypatch.setattr(r2, "rsi", lambda closes, n=2: 0.0)
+    assert r2.s1_entry(rows, 199) is True

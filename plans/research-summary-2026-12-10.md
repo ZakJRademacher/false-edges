@@ -15,7 +15,7 @@ traded as options.
 | Real-option check | S3's 2024 trades priced with real Alpaca option prices | Model tracks real prices but is ~$30 a trade too kind |
 | Round 2b | S3 unchanged on SPY, IWM, DIA | +0.03 / +0.01 / +0.00R: inconclusive, weakens S3 |
 
-All plans were committed before their runs. **2025–2026 QQQ data is still sealed** (never loaded).
+All plans were committed before their runs. **2025–2026 QQQ data is sealed for every rule from rounds 1–5.** Correction (independent review): the first v1 backtest (docs/backtest-2016-2026.md) ran through 2026-12-08, before the seal, so that block is *not* unseen for the v1 rules or close variants of them (M2, L1, L2, I1–I3).
 
 ## Why it keeps failing
 

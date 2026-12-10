@@ -137,7 +137,10 @@ def _hist(rows, i, n):
 
 def s1_entry(rows, i):
     h = _hist(rows, i, 200)
-    return len(h) == 200 and h[-1] > mean(h) and (rsi(_hist(rows, i, 60)) or 100) < 10
+    if len(h) < 200 or h[-1] <= mean(h):
+        return False
+    r = rsi(_hist(rows, i, 60))
+    return r is not None and r < 10            # RSI 0 is the strongest signal, not a missing one
 
 
 def s1_exit(rows, i, held):
