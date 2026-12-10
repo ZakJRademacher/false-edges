@@ -50,3 +50,23 @@ candidate.
 3. **Final** (Zak's call): a single run on the sealed 2025–2026 data, then paper trading. A multi-day
    strategy would also mean changing the bot from intraday to swing trading, and the risk per trade (the
    premium) would be far above $50. Both are Zak's decisions.
+
+## Result (run 2026-12-10, overnight)
+
+**Screening, 2016–2022 (option result, base costs):**
+
+| Id | Trades | Won | Avg R (95% range) | 2016–19 / 2020–22 | Dollars | Notes |
+|---|---|---|---|---|---|---|
+| I1 | 1,295 | 38% | −0.088 (−0.138 to −0.038) | −0.18 / +0.01 | −$2,669 | decay sinks it |
+| I2 | 999 | 40% | −0.080 (−0.141 to −0.019) | −0.17 / −0.00 | −$2,113 | |
+| I3 | 593 | 40% | −0.066 (−0.156 to +0.024) | −0.13 / −0.03 | −$1,319 | |
+| S1 | 47 | 57% | +0.098 (−0.043 to +0.239) | +0.02 / +0.20 | +$2,172 | too few trades (< 60) |
+| S2 | 82 | 51% | +0.030 (−0.077 to +0.137) | +0.01 / +0.06 | +$989 | |
+| **S3** | **220** | **66%** | **+0.076 (+0.026 to +0.126)** | **+0.07 / +0.08** | **+$8,060** | **the only finalist**; avg premium $625 |
+
+**Validation, 2023–2024 (one run, S3 only, z = 1.96):** 65 trades, 65% won, **+0.096R (−0.014 to +0.206)**,
++$3,982, average premium $832. With a $4 spread: +0.105R; with $30: +0.069R. **FAIL under the gate**: the
+range includes zero. The average is as high as in screening, but 65 trades is too few to rule out luck.
+
+**Status:** S3 is the one promising lead: a consistent sign across 2016–2019, 2020–2022 and 2023–2024, but not
+confirmed. The 2025–2026 block is still sealed.
