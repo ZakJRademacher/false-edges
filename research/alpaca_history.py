@@ -122,7 +122,7 @@ def load_month(year: int, month: int, keys, today: date, symbol: str = "QQQ") ->
     raw, feed = fetch_month(year, month, keys, symbol=symbol)
     bars = parse_bars(raw)
     if (year, month) < (today.year, today.month):  # only finished months are kept
-        CACHE.mkdir(exist_ok=True)
+        CACHE.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"feed": feed, "bars": [[b.t.isoformat(), b.o, b.h, b.l, b.c, b.v] for b in bars]}))
     return bars, feed
 

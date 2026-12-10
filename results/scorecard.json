@@ -1156,7 +1156,7 @@
   {
    "id": "X1",
    "name": "Sell a $1 SPY put spread after a weak close",
-   "round": "Reviewer's screen",
+   "round": "Independent review's idea",
    "why": "Screened on real 2024 option prices: +$2.8 a trade before costs, -$17.2 after (every-day control +$1.4). 45 trades."
   }
  ],

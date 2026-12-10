@@ -88,7 +88,7 @@ NOT_SCORED = [
             "about the size of the edge being tested."},
     {"id": "P2", "name": "Sell a put spread every month (0.20 / 0.10 delta)", "round": "4",
      "why": "Same pricing check; stopped with P1."},
-    {"id": "X1", "name": "Sell a $1 SPY put spread after a weak close", "round": "Reviewer's screen",
+    {"id": "X1", "name": "Sell a $1 SPY put spread after a weak close", "round": "Independent review's idea",
      "why": "Screened on real 2024 option prices: +$2.8 a trade before costs, -$17.2 after "
             "(every-day control +$1.4). 45 trades."},
 ]
@@ -226,7 +226,8 @@ def s3_story(qqq_rows: list[dict], funds: dict[str, list[dict]], r3_qqq: list[di
     ]
 
 
-def main():
+def build() -> dict:
+    """Every rule rescored; the dict written to results/scorecard.json."""
     by_day = r2.load(date(2016, 1, 1), LIMIT)                       # asserts nothing past 2024-12-31
     qqq_rows = r2.daily(by_day)
     per = same_day_trades(by_day)
@@ -259,7 +260,13 @@ def main():
                    "first_year": min(r["period"][0] for r in rules)[:4],
                    "last_year": max(r["period"][1] for r in rules)[:4]},
     }
-    OUT.write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8")
+    return json.loads(json.dumps(out, default=str))
+
+
+def main():
+    out = build()
+    rules = out["rules"]
+    OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(f"{'rule':<5}{'n':>6}  {'k=0':>18}  {'k=1 (assumed)':>26}  {'measured':>9}")
     for r in rules:
         z0, z1 = r["at"]["0"], r["at"]["1"]
