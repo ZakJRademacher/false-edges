@@ -217,14 +217,14 @@ def report(name: str, trades: list[dict], z: float = 1.96) -> dict:
                    for cond in (lambda y: y <= 2019, lambda y: y >= 2020))
     line = (f"  {name}: {len(rs)} trades, {won:.0%} won | option {m:+.3f}R ({lo:+.3f} to {hi:+.3f}) | "
             f"${dollars:+,.0f} | halves {halves[0]:+.3f} / {halves[1]:+.3f}")
-    if name in SWING:
+    if name.split()[0] in SWING:
         prem = mean(t["premium"] for t in trades)
         q = mean(t["r_qqq"] for t in trades)
         sens = []
         for sp in SPREADS_SENS:
             alt = [(t["gross"] - sp) / (t["premium"] + sp) for t in trades]
             sens.append(f"${sp:.0f}: {mean(alt):+.3f}R")
-        line += f"\n      QQQ move {q:+.2%} a trade | avg premium ${prem:,.0f} | spread {', '.join(sens)}"
+        line += f"\n      fund move {q:+.2%} a trade | avg premium ${prem:,.0f} | spread {', '.join(sens)}"
     print(line)
     return {"n": len(rs), "mean": m, "low": lo, "halves": halves}
 
@@ -237,7 +237,20 @@ def load(start: date, end: date) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--validate", help="comma-separated finalists (at most 3), run once on 2023-2024")
+    ap.add_argument("--funds", help="round 2b: S3 unchanged on these funds, 2016-2024, e.g. SPY,IWM,DIA")
     args = ap.parse_args()
+    if args.funds:
+        span = (date(2016, 1, 1), LOAD_LIMIT)
+        print(f"Round 2b: S3 unchanged, {span[0]} to {span[1]}")
+        results = {}
+        for fund in args.funds.split(","):
+            rows = daily(research.load_days(*span, symbol=fund))
+            results[fund] = report(f"S3 {fund}", swing_results(rows, "S3", *span))
+        above = sum(s["low"] > 0 for s in results.values())
+        at_or_below = sum(s["mean"] <= 0 for s in results.values())
+        verdict = "supports S3" if above >= 2 else "undermines S3" if at_or_below >= 2 else "inconclusive"
+        print(f"\n{above} of {len(results)} ranges above zero, {at_or_below} averages at or below zero: {verdict}")
+        return
     if args.validate:
         names = args.validate.split(",")
         if len(names) > 3:
