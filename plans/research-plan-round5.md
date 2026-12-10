@@ -86,3 +86,12 @@ which is also the most it can lose.
 - `scripts/option_check.py --calendars`: the 2024 pricing check.
 - Tests: interpolation (at the index points, between them, below 30 days); expiry dates; profit by hand with
   set prices; costs; the C2 filter.
+
+## Pricing check result (2026-12-10): PASS
+
+`scripts/option_check.py --calendars`, real SPY put prices from Alpaca (last trade at 15:55), Feb–Dec 2024:
+7 of 10 calendars priced. Average profit before costs: real +$70, model +$73, so the model is **$3.6 a trade
+kinder** (gate $15). The model's debit is about 35% higher than real ($700 against $518): VIX-style indexes
+are variance-swap rates, which sit above at-the-money implied volatility. Profit still matches, because
+both legs are overpriced alike. Overstating the debit makes 1R larger, so R values are pulled toward zero
+(cautious in size, neutral in sign).

@@ -35,8 +35,8 @@ def friday_near(d: date) -> date:
     return d + timedelta(days=ahead) if ahead <= back else d - timedelta(days=back)
 
 
-def occ(expiry: date, kind: str, strike: float) -> str:
-    return f"QQQ{expiry:%y%m%d}{kind[0].upper()}{round(strike * 1000):08d}"
+def occ(expiry: date, kind: str, strike: float, root: str = "QQQ") -> str:
+    return f"{root}{expiry:%y%m%d}{kind[0].upper()}{round(strike * 1000):08d}"
 
 
 def price_at_1555(symbol: str, day: date, keys) -> float | None:
@@ -80,12 +80,51 @@ def puts_check(keys) -> None:
               f"({gap:+.0%}) -> {'FAIL: model flatters the seller, stop' if gap > 0.10 else 'PASS'}\n")
 
 
+def calendars_check(keys) -> None:
+    """Round 5's pricing gate: model SPY put-calendar profit (interpolated VIX/VIX3M/VIX6M) vs real 2024 trades."""
+    import research as r1
+    import research5 as r5
+    by_day = r1.load_days(date(2024, 1, 1), date(2024, 12, 31), symbol="SPY")
+    rows = [{"day": r["day"], "close": r["p"], "p": r["p"]} for r in r2.daily(by_day)]   # 15:55 price
+    days = [r["day"] for r in rows]
+    curves, irx, divs = r5.load_curves(days), dh.align(days, dh.load_series("IRX"))[0], dh.dividends("SPY")
+    out = []
+    for i, j, long_exp in r5.schedule(rows):
+        a, b = rows[i], rows[j]
+        if a["day"] < FIRST:
+            continue
+        k = float(round(a["p"]))
+        sym_s, sym_l = occ(b["day"], "put", k, "SPY"), occ(long_exp, "put", k, "SPY")
+        real = [price_at_1555(sym_s, a["day"], keys), price_at_1555(sym_l, a["day"], keys),
+                price_at_1555(sym_l, b["day"], keys)]
+        if None in real:
+            print(f"  {a['day']} -> {b['day']} {k:.0f}: no trade price, skipped")
+            continue
+        q_in, q_out = (dh.trailing_yield(divs, x["day"], x["p"]) for x in (a, b))
+        m_s, m_l = r5.price_legs(a["p"], k, a["day"], [b["day"], long_exp], curves[a["day"]], irx[a["day"]] / 100, q_in)
+        (m_out,) = r5.price_legs(b["p"], k, b["day"], [long_exp], curves[b["day"]], irx[b["day"]] / 100, q_out)
+        short_exp = max(k - b["p"], 0.0)
+        gross = lambda s_in, l_in, l_out: ((l_out - l_in) - (short_exp - s_in)) * 100  # noqa: E731
+        out.append({"real": gross(real[0], real[1], real[2]), "model": gross(m_s, m_l, m_out),
+                    "debit_real": (real[1] - real[0]) * 100, "debit_model": (m_l - m_s) * 100})
+        print(f"  {a['day']} -> {b['day']} {k:.0f}: debit real ${out[-1]['debit_real']:.0f} model "
+              f"${out[-1]['debit_model']:.0f} | profit real ${out[-1]['real']:+.0f} model ${out[-1]['model']:+.0f}")
+    kinder = mean(t["model"] - t["real"] for t in out)
+    print(f"\n{len(out)} calendars. Average debit real ${mean(t['debit_real'] for t in out):.0f}, model "
+          f"${mean(t['debit_model'] for t in out):.0f}. Average profit before costs real "
+          f"${mean(t['real'] for t in out):+.0f}, model ${mean(t['model'] for t in out):+.0f}")
+    print(f"Model kinder by ${kinder:+.1f} a trade -> {'PASS (within $15)' if kinder <= 15 else 'FAIL: stop'}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vol", choices=("realised", "vxn"), default="realised",
                     help="realised: round 2's stand-in fixed at entry; vxn: that day's VXN, plus T-bill rate and dividends")
     ap.add_argument("--puts", action="store_true", help="round 4's put-spread pricing check instead")
+    ap.add_argument("--calendars", action="store_true", help="round 5's SPY calendar pricing check instead")
     args = ap.parse_args()
+    if args.calendars:
+        return calendars_check(ah.load_keys())
     if args.puts:
         return puts_check(ah.load_keys())
     vxn_mode = args.vol == "vxn"

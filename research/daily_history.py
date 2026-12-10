@@ -104,9 +104,9 @@ def dividends(symbol: str) -> dict[date, float]:
 
 
 def load_series(name: str) -> dict[date, float]:
-    """VXN or IRX (Yahoo) or VIX (Cboe), by day, in published units (percent)."""
-    if name == "VIX":
-        return parse_cboe(_cached("VIX.csv", CBOE.format("VIX")))
+    """VXN or IRX (Yahoo) or VIX, VIX3M, VIX6M (Cboe), by day, in published units (percent)."""
+    if name in ("VIX", "VIX3M", "VIX6M"):
+        return parse_cboe(_cached(f"{name}.csv", CBOE.format(name)))
     return {r["day"]: r["close"] for r in _yahoo(name)[0]}
 
 
