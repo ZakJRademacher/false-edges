@@ -91,3 +91,16 @@ nothing is tuned.
 - **Undermines S3:** 2 or more have an average at or below zero.
 - Anything in between is inconclusive. These funds move together, so this is supporting evidence, not a
   replacement for the sealed test.
+
+## Round 2b result (2016–2024, S3 unchanged)
+
+| Fund | Trades | Won | Option avg R (95% range) | 2016–19 / 2020–24 | Dollars | $4 / $30 spread |
+|---|---|---|---|---|---|---|
+| SPY | 268 | 58% | +0.030 (−0.014 to +0.073) | −0.013 / +0.056 | +$5,485 | +0.040 / −0.004 |
+| IWM | 276 | 52% | +0.009 (−0.037 to +0.056) | −0.008 / +0.020 | +$2,112 | +0.026 / −0.042 |
+| DIA | 258 | 53% | +0.001 (−0.044 to +0.047) | −0.008 / +0.007 | +$246 | +0.014 / −0.037 |
+
+**Inconclusive under the gate** (no range above zero, no average at or below zero), and in practice it
+**weakens S3**. The sibling funds show a small effect at most, and the model's ~$30-a-trade optimism, seen in
+the real-option check, would take all three to about zero. S3's stronger QQQ result is more likely QQQ-specific
+or luck than a general effect.
