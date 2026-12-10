@@ -7,6 +7,7 @@ trade: the call nearest the money, expiring on the Friday nearest 30 days out, p
 and exit days from Alpaca's 1-minute option bars (last trade price, no bid-ask). Compares the real price
 change with the model's for the same strike and expiry.
 """
+import argparse
 import json
 import sys
 import urllib.parse
@@ -19,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import alpaca_history as ah  # noqa: E402
+import daily_history as dh  # noqa: E402
 import research2 as r2  # noqa: E402
 from optbot.config import NY  # noqa: E402
 from optbot.market_calendar import session  # noqa: E402
@@ -51,6 +53,12 @@ def price_at_1555(symbol: str, day: date, keys) -> float | None:
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--vol", choices=("realised", "vxn"), default="realised",
+                    help="realised: round 2's stand-in fixed at entry; vxn: that day's VXN, plus T-bill rate and dividends")
+    vxn_mode = ap.parse_args().vol == "vxn"
+    if vxn_mode:
+        vxn, irx, divs = dh.load_series("VXN"), dh.load_series("IRX"), dh.dividends("QQQ")
     keys = ah.load_keys()
     rows = r2.daily(r2.load(date(2022, 1, 1), date(2024, 12, 31)))
     pairs = [(i, j) for i, j in r2.swing_pairs(rows, "S3") if rows[i]["day"] >= FIRST and i >= 21]
@@ -63,9 +71,14 @@ def main():
         if p_in is None or p_out is None:
             print(f"  {a['day']} {sym}: no trade price, skipped")
             continue
-        vol = r2.implied_vol([r["close"] for r in rows[i - 21:i]])
         t_in, t_out = (exp - a["day"]).days / 365, (exp - b["day"]).days / 365
-        m_in, m_out = r2.bs_price("call", a["p"], k, t_in, vol), r2.bs_price("call", b["p"], k, t_out, vol)
+        if vxn_mode:
+            m_in, m_out = (r2.bs_price("call", x["p"], k, t, vxn[x["day"]] / 100, r=irx[x["day"]] / 100,
+                                       q=dh.trailing_yield(divs, x["day"], x["p"]))
+                           for x, t in ((a, t_in), (b, t_out)))
+        else:
+            vol = r2.implied_vol([r["close"] for r in rows[i - 21:i]])
+            m_in, m_out = r2.bs_price("call", a["p"], k, t_in, vol), r2.bs_price("call", b["p"], k, t_out, vol)
         out.append({"day": a["day"], "real": (p_out - p_in) * 100, "model": (m_out - m_in) * 100,
                     "prem_real": p_in * 100, "prem_model": m_in * 100})
         print(f"  {a['day']} -> {b['day']} {sym}: real {p_in:.2f}->{p_out:.2f} ({out[-1]['real']:+.0f}) "
@@ -75,6 +88,9 @@ def main():
     print(f"Average premium: real ${mean(t['prem_real'] for t in out):,.0f}, model ${mean(t['prem_model'] for t in out):,.0f}")
     print(f"Real total ${sum(t['real'] for t in out):+,.0f} vs model ${sum(t['model'] for t in out):+,.0f} "
           f"(before spread); trades where real beat model: {sum(t['real'] > t['model'] for t in out)}/{len(out)}")
+    kinder = mean(t["model"] - t["real"] for t in out)
+    print(f"Model kinder than real by ${kinder:+.1f} a trade "
+          f"-> {'PASS (within $15)' if kinder <= 15 else 'FAIL: round 3 stops here'}")
 
 
 if __name__ == "__main__":
