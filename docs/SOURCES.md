@@ -21,3 +21,18 @@ JSON. A provider revising its history makes the check fail.
 **What was adapted.** Prices are split-adjusted but not dividend-adjusted (option strikes are set on traded
 prices). A missing volatility or rate value on a trading day takes the last known value, and the count is
 reported. Flat filler bars (zero volume) are dropped from minute data.
+
+## Stock rules
+
+This data isn't in the repository and isn't fetched by `tools/download_data.py`; only the results are published, in
+`results/stocks.json` and `results/rules.json`. Retrieved 2026-12-11 to 2026-12-13.
+
+| Data | Source | Used for | Terms |
+|---|---|---|---|
+| Company figures, filing dates, filings and insider trades | SEC EDGAR (`data.sec.gov`, `www.sec.gov`) | Every rule that picks companies | Public domain |
+| Daily share prices, 2016–2022 | Alpaca Market Data API, free plan | As above | Alpaca's market-data terms |
+| Fund prices from 1993 | Yahoo Finance | Trend rules, sectors, 60/30/10, second tests of the textbook rules | Yahoo's terms; not redistributed |
+| Options-strategy indexes (PUT, CNDR, PPUT, BXM) | Cboe historical index data | Selling options, put cover, covered calls | Cboe's terms for its published index history |
+| S&P 500 price, earnings and consumer prices from 1871 | Robert Shiller's online data (`www.econ.yale.edu/~shiller/data.htm`) | Whether the market is cheap | Free online; cite the source |
+| Option quotes with bid and ask, 2019–2022 | DoltHub, `post-no-preference/options` (a free public table; where its maker got the quotes isn't stated) | The public option claims and the rules for options on single companies | CC BY-SA 4.0; only results are published, not the quotes |
+| Factor, company-group, industry and country returns from 1926 | Kenneth R. French Data Library | Factor mixes, the textbook rules, the trend rule in other countries and earlier years | Free for research; cite the library |

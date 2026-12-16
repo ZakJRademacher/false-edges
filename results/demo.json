@@ -1,0 +1,15 @@
+{
+  "T000": 1,
+  "T001": 1,
+  "T002": 2,
+  "dice_free": 0.006,
+  "dice_paid": -3.225,
+  "dice_cleared": 0,
+  "head_start": "cleared the bar",
+  "false_alarms": 0.03,
+  "needed_1": 0.085,
+  "needed_tries": 0.135,
+  "found": 0.811,
+  "dice_rules": 16,
+  "tries": 164
+}

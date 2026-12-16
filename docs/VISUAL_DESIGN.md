@@ -1,7 +1,16 @@
 # Visual design
 
-The page is editorial: warm paper, Georgia headings, system-font labels, thin marks. Everything is in
-`tools/build_page.py` (CSS at the top of `TEMPLATE`); `site/index.html` is generated, never edited by hand.
+The site is editorial: warm paper, Georgia headings, system-font labels, thin marks. Three pages share one look:
+Findings (`index.html`), Paper and Engineering. `site/` is generated, never edited by hand.
+
+| To change | Edit |
+|---|---|
+| Words | `content/*.md`. Figures are written `{{path|format}}` and filled from `results/`; an unknown one stops the build |
+| Colours and layout | `tools/webpages/style.css` |
+| Charts and the rules table | `tools/webpages/charts.js` |
+| What a page holds, and where old links go | `tools/webpages/pages.py` |
+
+Word limits, kept by a test: Findings 1,000, Engineering 1,500, Paper 4,500.
 
 ## Palette roles
 
@@ -22,10 +31,13 @@ tooltip and the table.
 
 ## Verify after any visual change
 
-1. `python tools/build_page.py`, then `python -m pytest -q`.
-2. Open `site/index.html`: at "as assumed in each test", **Buy a weak close, sell the bounce** must read
-   −0.008 (range −0.029 to +0.013); drag to 0 and it must read +0.022; "Use spreads measured today" gives
-   +0.011.
-3. Check a phone width (375 px): group headings wrap onto two lines, nothing is cut off.
-4. Check dark mode (system setting): text and dots stay readable.
-5. Retake `docs/screenshot.png` (headless Edge or Chrome, 1100 × 1300, light mode).
+1. `python tools/build_site.py`, then `python -m pytest -q`.
+2. Findings: the dots must add up to 118, with 10 orange and 9 hollow. On the index chart, the five blue ranges sit just above zero, and the up and down arrow
+   keys move through the rules once the chart has focus.
+3. Paper: at "as assumed in each test", **Buy a weak close, sell the bounce** must read −0.008 (range −0.029 to +0.013); drag to 0 and it must read +0.022;
+   "Use spreads measured 10 Dec 2026" gives +0.011. **Takeovers, waiting for the cash** must read −10.4 (−20.0 to −0.4), and **Trend rule on SPY** 20% against the
+   market's 51%. **Cheap against earnings** must read +3.5 (+1.7 to +5.3), with the hollow dot at +1.7.
+4. The rules table: searching "faber" must leave one rule, and each heading must sort.
+5. A phone width (375 px): nothing is cut off, wide tables scroll inside their box, and the steps on the Engineering page stack.
+6. Dark mode: text and dots stay readable.
+7. Retake `docs/screenshot.png` (1100 × 1300, light mode).

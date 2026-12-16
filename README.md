@@ -1,109 +1,63 @@
 # How false edges die
 
-![The case study page: every rule tested on one chart, each with its average result and 95% range. All fourteen scored rules sit at or below zero, or straddle it.](docs/screenshot.png)
+![The first page: 118 trading rules as dots. None cleared the bar, 10 were reliably worse and 99 can't be told from luck.](docs/screenshot.png)
 
-**Live case study:** https://zakjrademacher.github.io/false-edges/
+**Live site:** https://zakjrademacher.github.io/false-edges/
 
-I built a bot to trade QQQ options, then tried to prove it worked before putting money in. This repository
-is that research: **17 rules** tested over six rounds, each **written down before it ran**, scored once,
-on market data from **2001 to 2024**. Of the 14 rules scored on simulated trades (**11,182 trades**), none
-has a 95% range above zero, at the trading costs each test assumed or with the bid-ask spread set to zero.
-The other 3 were stopped at a pricing check or failed a screen on real option prices.
+I built a bot to trade options, then tried to prove it worked before putting money in. It didn't, so I kept looking: picking companies,
+textbook signals, timing the market, and 35 edges that people say in public they've found.
 
-The bot itself (order code, broker connection, review page) stays private. What's here is the part worth
-showing: how each idea was tested, and how the one promising result shrank at every independent check.
+**118 rules. None cleared the bar I'd set for beating an index fund.** 10 were reliably worse, 99 can't be told from luck and 9 couldn't be judged.
+One old rule, holding shares only above their 10-month average, made the worst falls smaller, at some cost in growth.
 
-[Open the case study](https://zakjrademacher.github.io/false-edges/) ·
-[Scorecard](results/scorecard.json) · [The written plans](plans/) · [Decision memo](docs/DECISION_MEMO.md)
+| Page | What it's for |
+|---|---|
+| [Findings](https://zakjrademacher.github.io/false-edges/) | The answer in five minutes |
+| [Paper](https://zakjrademacher.github.io/false-edges/paper.html) | The method, every result, the limits, and a searchable table of all 118 rules |
+| [Engineering](https://zakjrademacher.github.io/false-edges/engineering.html) | How the tests avoid fooling their author, and the faults they caught |
 
-## What I found
+## Try the harness
 
-| Kind of rule | Rules | Data | Best average (per $1 risked) | Any 95% range above zero? |
-|---|---|---|---|---|
-| The bot as built | 2 | QQQ 2016–2022, minute bars | −0.155 | No |
-| Same-day ideas | 6 | QQQ 2016–2022, minute bars | −0.066 | No |
-| Multi-day ideas | 4 | QQQ 2001–2015, daily | +0.019 | No |
-| Option spreads | 2 | SPY 2009–2024, daily | −0.049 | No |
+It needs Python 3.12 and nothing else. The demo builds an invented market, so the right answers are known, and takes about a minute.
 
-- **Same-day rules lose to time decay and the spread together.** With the spread removed, the best three
-  average about +0.05 a dollar, still inside what luck produces.
-- **Multi-day rules are a fair bet.** Priced with that day's volatility index (on 19 real 2024 trades the
-  model averaged $2.3 a trade on the generous side), every average sits within a few cents of zero.
-- **The one that looked promising** (buy after a weak close, sell the bounce) went from **+0.096** in its
-  validation run to **+0.029** once the options were priced properly, and **−0.008** on fifteen years it had
-  never seen. After a down day options are expensive; the buyer pays that fear premium and loses it on the
-  rebound.
-- **Commission-free isn't cost-free.** The bid-ask spread on live quotes was $3 a contract for next-day
-  options and $20 for 30-day ones. Costs turned break-even into a loss; they didn't hide an edge.
+```
+git clone https://github.com/ZakJRademacher/false-edges
+cd false-edges
+python examples/demo.py
+```
 
-**Before relying on this:** it is history, not a forecast. Option prices for 2001–2024 come from a model
-(checked against real 2024 prices, not every year), the bid-ask costs are estimates checked against one
-day's live quotes, and the same-day rules use a simple delta estimate of the option rather than real
-quotes. Selling options, the one strategy with a long published record, needs paid historical quotes to
-test honestly and was not scored.
+## Rebuild the results
 
-## How the research was run
-
-- **Written down before it ran.** From round 1 on, each round's plan (rules, years, cost model, pass bar)
-  was committed before its results; the first backtest tested the bot's rules as built. One-time runs
-  leave a marker that refuses a second run. 2025–2026 stays sealed for every rule from rounds 1–5. [The timeline is on the page.](https://zakjrademacher.github.io/false-edges/#h-method)
-- **Models checked against real prices.** From round 3 on, each option-pricing model was compared with real
-  2024 option prices before any rule was scored with it. Round 2's model was checked after its run, failed,
-  and was replaced; round 4's failed and the round was stopped.
-- **One method per kind of rule.** [`research/scorecard.py`](research/scorecard.py) re-derives every
-  published result on its own round's years, with one pricing method per kind of rule and one 95% range.
-- **Independent recomputation.** The multi-day and calendar figures were recomputed by a separate program,
-  written only from a written description of the rules, and matched to three decimals.
-- **Reproducible.** The data isn't redistributed, but every source is pinned by checksum, and a test reruns
-  the scorecard and requires an exact match with [`results/scorecard.json`](results/scorecard.json).
-
-## Reproduce
-
-Python 3.12 or later. Yahoo and Cboe need no account; Alpaca's minute and option bars need a free
-[Alpaca](https://alpaca.markets/) market-data key (set `ALPACA_KEY_ID` and `ALPACA_SECRET_KEY`).
+The bot's 17 options rules can be rebuilt from free data. Alpaca's part needs a free key in `ALPACA_KEY_ID` and `ALPACA_SECRET_KEY`.
 
 ```
 python -m venv .venv
 .venv/bin/python -m pip install -e .[test]       # Windows: .venv\Scripts\python
-.venv/bin/python tools/download_data.py --all    # fetches to data/raw/, checks every checksum
-.venv/bin/python -m pytest -q                    # reruns the scorecard; must match results/scorecard.json
-.venv/bin/python research/scorecard.py           # optional: rewrites the results; git diff shows changes
-.venv/bin/python tools/build_page.py             # rebuilds site/index.html
+.venv/bin/python tools/download_data.py --all    # checks every file's fingerprint
+.venv/bin/python -m pytest -q                    # reruns the scorecard and requires a match
+.venv/bin/python tools/build_site.py             # rebuilds the three pages
 ```
 
-The reproduction test compares every number with a relative tolerance of 1e-9 (floating-point noise only).
+**The share rules and the options on single companies can't be rerun from here.** That code and company data are private. Their [plans](plans/stocks/) and [results](results/rules.json) are public, and a second
+program's figures are in the [QA log](docs/QA.md).
 
-Without an Alpaca key, `python tools/download_data.py` fetches and checks the daily data only; the
-multi-day and calendar rounds (`research/research3.py`, `research/research5.py`) then run, but the
-scorecard needs the minute bars too.
+## What's where
 
-## Repository layout
+| Folder | Holds |
+|---|---|
+| `harness/` | The tested core: clean prices, dated company lists, an account with costs, the luck test, runs that count once |
+| `examples/` | The demo |
+| `plans/` | Every round's plan, written before its results |
+| `results/` | Every figure on the site. `rules.json` has one row for each rule |
+| `content/`, `tools/` | The pages' words, and the builder that fills in their numbers |
+| `research/`, `optbot/` | The options rounds |
+| `docs/` | [Checks](docs/QA.md), [sources](docs/SOURCES.md), [design notes](docs/VISUAL_DESIGN.md) |
 
-```
-plans/      the written plans, one per round, with results added beneath each after its run
-research/   the research code: data loaders, each round's script, the scorecard
-optbot/     the bot's rule definitions and market calendar (the only bot code the research needs)
-results/    scorecard.json (every figure on the page) and measured_spreads.json
-tools/      download_data.py (fetch + checksum check), build_page.py (the case study page)
-site/       the page, built from results/ and the git history
-tests/      hand-worked pricing checks, rule tests, the reproduction test
-docs/       method, QA, sources, decision memo, visual design
-```
+## Before relying on this
 
-## Methods and verification
+It's history, not a forecast. No real order was placed. The tests are strict and most histories are short, so a modest real edge could have been missed. The company data has
+[known faults](https://zakjrademacher.github.io/false-edges/engineering.html#h-wrong), and the prices of companies that ended couldn't be checked against a second source. Nothing here is trading advice.
 
-- [Method](docs/METHOD.md): what a trade and "R" mean, each pricing model, costs, ranges, periods.
-- [QA](docs/QA.md): what was checked, with dates, and what the checks don't establish.
-- [Sources](docs/SOURCES.md): where the data comes from and its terms.
-- [Decision memo](docs/DECISION_MEMO.md): what I decided and what would change it.
-- [Visual design](docs/VISUAL_DESIGN.md): colours, where to edit, how to check the page after a change.
+The options history was filtered out of the private bot's repository, with private details removed. Commit times come from my own machine, so they show order, not proof.
 
-**About the history.** This repository's history was filtered out of the private bot's repository: only
-the research files were kept, and private details (an account number, tool names) were removed from file
-contents and commit messages. Commit dates and order are unchanged. Git dates are set by the author's
-machine, so they show order and intent rather than proof.
-
-## Licence
-
-The code is under the [MIT licence](LICENSE). The market data belongs to its providers and is not included;
-see [NOTICE.md](NOTICE.md). Nothing here is trading advice.
+Code: [MIT](LICENSE). The market data belongs to its providers and isn't included; see [NOTICE.md](NOTICE.md).

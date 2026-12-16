@@ -1,0 +1,2406 @@
+{
+ "rules": [
+  {
+   "id": "A",
+   "name": "Buy earnings surprises",
+   "desc": "Profit far above last year's; held 60 trading days",
+   "group": "reports",
+   "market": "SPY",
+   "period": [
+    "2016-01",
+    "2022-12"
+   ],
+   "per_year": 0.08258378328396576,
+   "market_per_year": 0.11459244558685056,
+   "mean": -0.026451432042996225,
+   "low": -0.09298308577566566,
+   "high": 0.040725448207291376,
+   "worst_drop": 0.3833602408616743,
+   "market_worst_drop": 0.31650105880436563,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.0306686230598495,
+    "low": -0.09668860778957793,
+    "high": 0.036344317702470715,
+    "per_year": 0.07798478019550559,
+    "market_per_year": 0.11459244558685056,
+    "worst_drop": 0.383360240861674,
+    "market_worst_drop": 0.31650105880436563,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "C",
+   "name": "Buy the strongest reports",
+   "desc": "Ten items scored from each quarterly report, bought on release day",
+   "group": "reports",
+   "market": "SPY",
+   "period": [
+    "2016-01",
+    "2022-12"
+   ],
+   "per_year": 0.06614652407983512,
+   "market_per_year": 0.11459244558685056,
+   "mean": -0.04381411547020252,
+   "low": -0.09388954209979587,
+   "high": 0.009329280573763749,
+   "worst_drop": 0.32733702265949904,
+   "market_worst_drop": 0.31650105880436563,
+   "verdict": "fail",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.032492712417114725,
+    "low": -0.0822337847311257,
+    "high": 0.01877072723190849,
+    "per_year": 0.07803836443196621,
+    "market_per_year": 0.11459244558685056,
+    "worst_drop": 0.323344354940002,
+    "market_worst_drop": 0.31650105880436563,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "D",
+   "name": "Hold into earnings dates",
+   "desc": "Bought ten trading days before the expected report",
+   "group": "reports",
+   "market": "SPY",
+   "period": [
+    "2016-01",
+    "2022-12"
+   ],
+   "per_year": 0.05126198691616635,
+   "market_per_year": 0.11459244558685056,
+   "mean": -0.04162649625487056,
+   "low": -0.15648268329210344,
+   "high": 0.07346094484341388,
+   "worst_drop": 0.4671984778567757,
+   "market_worst_drop": 0.31650105880436563,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.05108752502029144,
+    "low": -0.16640491579684852,
+    "high": 0.06617198165732069,
+    "per_year": 0.040966977280258776,
+    "market_per_year": 0.11459244558685056,
+    "worst_drop": 0.4676472190919039,
+    "market_worst_drop": 0.31650105880436563,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "E",
+   "name": "Strong reports, held into earnings",
+   "desc": "Only the best-scored tenth of those",
+   "group": "reports",
+   "market": "SPY",
+   "period": [
+    "2016-01",
+    "2022-12"
+   ],
+   "per_year": 0.035554497506826044,
+   "market_per_year": 0.11459244558685056,
+   "mean": -0.07841355920179657,
+   "low": -0.15228673851893043,
+   "high": -0.0005970880113068153,
+   "worst_drop": 0.3134491835829225,
+   "market_worst_drop": 0.31650105880436563,
+   "verdict": "fail",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.07199875399913913,
+    "low": -0.1448987152254784,
+    "high": 0.00423612669554332,
+    "per_year": 0.042224427430078704,
+    "market_per_year": 0.11459244558685056,
+    "worst_drop": 0.31538332207509867,
+    "market_worst_drop": 0.31650105880436563,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "B",
+   "name": "Profitable, cash-rich and rising",
+   "desc": "The best 25 on three rankings, chosen monthly",
+   "group": "reports",
+   "market": "SPY",
+   "period": [
+    "2017-02",
+    "2022-12"
+   ],
+   "per_year": 0.12529523565530543,
+   "market_per_year": 0.11039491670595636,
+   "mean": 0.07182670163749391,
+   "low": -0.15935679626808252,
+   "high": 0.43684470712213136,
+   "worst_drop": 0.4940779138431587,
+   "market_worst_drop": 0.23927137312964086,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": 0.06868839531590812,
+    "low": -0.1660153639336008,
+    "high": 0.43536493322220465,
+    "per_year": 0.12154901474514701,
+    "market_per_year": 0.11039491670595636,
+    "worst_drop": 0.4969125910084965,
+    "market_worst_drop": 0.23927137312964086,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "B2",
+   "name": "The same, no stock above 8%",
+   "desc": "Round 2's answer to one stock doing all the work",
+   "group": "reports",
+   "market": "SPY",
+   "period": [
+    "2017-02",
+    "2022-12"
+   ],
+   "per_year": 0.10516712954726226,
+   "market_per_year": 0.11039491670595636,
+   "mean": 0.03888119049448746,
+   "low": -0.15893825625975838,
+   "high": 0.33186389983665027,
+   "worst_drop": 0.4940779138431587,
+   "market_worst_drop": 0.23927137312964086,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": 0.03574279611620197,
+    "low": -0.16547858822716535,
+    "high": 0.33059543909603384,
+    "per_year": 0.10148791608274355,
+    "market_per_year": 0.11039491670595636,
+    "worst_drop": 0.4969125910084965,
+    "market_worst_drop": 0.23927137312964086,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "F",
+   "name": "The 25 cheapest companies",
+   "desc": "Lowest price for each dollar of operating profit",
+   "group": "value",
+   "market": "SPY",
+   "period": [
+    "2016-04",
+    "2022-12"
+   ],
+   "per_year": 0.05623913047109741,
+   "market_per_year": 0.11541637951156991,
+   "mean": -0.014379028366391872,
+   "low": -0.15207014313422282,
+   "high": 0.11261208956270531,
+   "worst_drop": 0.5470265041690678,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.009582630853151145,
+    "low": -0.14768156404599403,
+    "high": 0.1171549212210718,
+    "per_year": 0.06088327777480562,
+    "market_per_year": 0.11541637951156991,
+    "worst_drop": 0.5470254405663589,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "J",
+   "name": "The 25 biggest share shrinkers",
+   "desc": "Companies buying back the most of their own shares",
+   "group": "value",
+   "market": "SPY",
+   "period": [
+    "2016-04",
+    "2022-12"
+   ],
+   "per_year": 0.09188218039086693,
+   "market_per_year": 0.11541637951157013,
+   "mean": 0.03454192137007704,
+   "low": -0.14648655012600628,
+   "high": 0.2930665561103861,
+   "worst_drop": 0.4414728275972488,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": 0.03772720806326329,
+    "low": -0.14297816296700824,
+    "high": 0.2976773183014113,
+    "per_year": 0.09602571459155773,
+    "market_per_year": 0.11541637951157013,
+    "worst_drop": 0.4366864894674629,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "U",
+   "name": "Cheap, healthy small companies",
+   "desc": "Worth $50M to $2B, held a year",
+   "group": "value",
+   "market": "SPY",
+   "period": [
+    "2016-04",
+    "2022-12"
+   ],
+   "per_year": 0.08203702947945835,
+   "market_per_year": 0.11541637951156991,
+   "mean": -0.008686860739789784,
+   "low": -0.12958618557267176,
+   "high": 0.1166722336533218,
+   "worst_drop": 0.47426518592122213,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.009701752038030172,
+    "low": -0.12986971638429812,
+    "high": 0.11477417376758153,
+    "per_year": 0.08089949525609641,
+    "market_per_year": 0.11541637951156991,
+    "worst_drop": 0.47392791156585723,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "L",
+   "name": "New spin-offs",
+   "desc": "Every spin-off in its first year of trading",
+   "group": "events",
+   "market": "SPY",
+   "period": [
+    "2016-06",
+    "2022-12"
+   ],
+   "per_year": 0.10543955581997588,
+   "market_per_year": 0.1149744604755274,
+   "mean": -0.0037265678113804937,
+   "low": -0.08219899396559102,
+   "high": 0.0742236234929782,
+   "worst_drop": 0.2621490555585072,
+   "market_worst_drop": 0.23927137312964086,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": 0.004127256161445802,
+    "low": -0.06970842184459951,
+    "high": 0.07784293627314134,
+    "per_year": 0.1167304899188959,
+    "market_per_year": 0.1149744604755274,
+    "worst_drop": 0.19660690866298736,
+    "market_worst_drop": 0.23927137312964086,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "M",
+   "name": "Insiders buying together",
+   "desc": "Three or more insiders buying within 30 days",
+   "group": "events",
+   "market": "SPY",
+   "period": [
+    "2016-04",
+    "2022-12"
+   ],
+   "per_year": 0.07094339618685774,
+   "market_per_year": 0.11541637951157013,
+   "mean": -0.016633266381551767,
+   "low": -0.13720429613770507,
+   "high": 0.09879577560507513,
+   "worst_drop": 0.4498346836710506,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.022255573803410544,
+    "low": -0.1417695860894696,
+    "high": 0.09188313682618779,
+    "per_year": 0.06519100066165451,
+    "market_per_year": 0.11541637951157013,
+    "worst_drop": 0.4521426260045802,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "N",
+   "name": "Takeovers, waiting for the cash",
+   "desc": "Bought below the agreed price",
+   "group": "events",
+   "market": "SPY",
+   "period": [
+    "2016-03",
+    "2022-12"
+   ],
+   "per_year": 0.01668269738989836,
+   "market_per_year": 0.11353976756532491,
+   "mean": -0.1039093591572127,
+   "low": -0.2000884954743583,
+   "high": -0.004332202585615742,
+   "worst_drop": 0.05323980168266007,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "fail",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.1057786222608472,
+    "low": -0.20177161530191806,
+    "high": -0.00599679048401921,
+    "per_year": 0.01479871024452506,
+    "market_per_year": 0.11353976756532491,
+    "worst_drop": 0.05392931627331643,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "fail"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "S",
+   "name": "Takeover tender offers",
+   "desc": "The same trade over weeks, not months",
+   "group": "events",
+   "market": "SPY",
+   "period": [
+    "2016-08",
+    "2022-12"
+   ],
+   "per_year": 0.012097855591661988,
+   "market_per_year": 0.11060554240105547,
+   "mean": -0.10704123191894035,
+   "low": -0.21356317642426836,
+   "high": 0.00586972128933237,
+   "worst_drop": 0.02183243209121022,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.10696311267328631,
+    "low": -0.21349181624257035,
+    "high": 0.005947840534986449,
+    "per_year": 0.012176936000680483,
+    "market_per_year": 0.11060554240105547,
+    "worst_drop": 0.02183243209121022,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "T",
+   "name": "Small-holder buyback offers",
+   "desc": "Only 12 trades in seven years: too few to judge",
+   "group": "events",
+   "market": "SPY",
+   "period": [
+    "2016-10",
+    "2022-12"
+   ],
+   "per_year": 0.017219766030104333,
+   "market_per_year": 0.11640259139202103,
+   "mean": -0.10758769662904996,
+   "low": -0.21349630628239147,
+   "high": 0.004254007396290051,
+   "worst_drop": 0.0036113279080859373,
+   "market_worst_drop": 0.23927137312964097,
+   "verdict": "too few to judge",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.10788391299426386,
+    "low": -0.21383596819110934,
+    "high": 0.004254007396289826,
+    "per_year": 0.016918749108638442,
+    "market_per_year": 0.11640259139202103,
+    "worst_drop": 0.0036113279080858263,
+    "market_worst_drop": 0.23927137312964097,
+    "verdict": "too few to judge"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "K",
+   "name": "The strongest three sectors",
+   "desc": "Sector funds with the best past year",
+   "group": "baskets",
+   "market": "SPY",
+   "period": [
+    "2000-02",
+    "2022-12"
+   ],
+   "per_year": 0.0796684920159525,
+   "market_per_year": 0.06445076745695677,
+   "mean": 0.013927767109133933,
+   "low": -0.0170660136780446,
+   "high": 0.04510652785209997,
+   "worst_drop": 0.4132465899747263,
+   "market_worst_drop": 0.5079798268921223,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "O",
+   "name": "Value, momentum and quality",
+   "desc": "Large US companies, an equal mix",
+   "group": "baskets",
+   "market": "US market",
+   "period": [
+    "1994-01",
+    "2022-12"
+   ],
+   "per_year": 0.10636155981453088,
+   "market_per_year": 0.09624778897855024,
+   "mean": 0.008944034482758614,
+   "low": -0.004109835632183921,
+   "high": 0.022306724999999986,
+   "worst_drop": 0.5012186955391904,
+   "market_worst_drop": 0.5031170717166413,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "R",
+   "name": "The same mix outside the US",
+   "desc": "Held only while the market is above its 10-month average",
+   "group": "baskets",
+   "market": "Foreign market",
+   "period": [
+    "1991-05",
+    "2022-12"
+   ],
+   "per_year": 0.061877714339962475,
+   "market_per_year": 0.05563707952319019,
+   "mean": -0.0005747368421052651,
+   "low": -0.04282913157894734,
+   "high": 0.044612842105263124,
+   "worst_drop": 0.26037121500210214,
+   "market_worst_drop": 0.5594007637432593,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "T1",
+   "name": "The past year's winners",
+   "desc": "Large companies outside the US, top 30% by past return",
+   "group": "prices",
+   "market": "Foreign market",
+   "period": [
+    "1990-11",
+    "2022-12"
+   ],
+   "per_year": 0.06598348231040552,
+   "market_per_year": 0.05547813588779982,
+   "mean": 0.010072538860103623,
+   "low": -0.015599999999999994,
+   "high": 0.03563316062176168,
+   "worst_drop": 0.5396282460192955,
+   "market_worst_drop": 0.5594007637432594,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "T2",
+   "name": "Breakouts to new highs",
+   "desc": "Bought at a one-year high, sold at a 100-day low",
+   "group": "prices",
+   "market": "SPY",
+   "period": [
+    "2017-01",
+    "2022-12"
+   ],
+   "per_year": 0.08147742969124927,
+   "market_per_year": 0.11055413945157411,
+   "mean": -0.028868464913980523,
+   "low": -0.10679608241048372,
+   "high": 0.0495558028508991,
+   "worst_drop": 0.21534119239922633,
+   "market_worst_drop": 0.3165010588043655,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.03465533548749825,
+    "low": -0.1146965530746463,
+    "high": 0.04504990177639923,
+    "per_year": 0.07543962781292879,
+    "market_per_year": 0.11055413945157411,
+    "worst_drop": 0.22711653022958778,
+    "market_worst_drop": 0.3165010588043655,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "T3",
+   "name": "Buy the dip in an uptrend",
+   "desc": "A sharp two-day fall, sold on the bounce",
+   "group": "prices",
+   "market": "SPY",
+   "period": [
+    "2016-10",
+    "2022-12"
+   ],
+   "per_year": 0.036661425778279355,
+   "market_per_year": 0.11694493295084563,
+   "mean": -0.0772408735690142,
+   "low": -0.15487664634159734,
+   "high": 0.004169351520460798,
+   "worst_drop": 0.368562361152177,
+   "market_worst_drop": 0.31650105880436563,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.07060917773595786,
+    "low": -0.14999839749746405,
+    "high": 0.012273392932294992,
+    "per_year": 0.0435728989385844,
+    "market_per_year": 0.11694493295084563,
+    "worst_drop": 0.3552960089293733,
+    "market_worst_drop": 0.31650105880436563,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "V1",
+   "name": "Highly profitable companies",
+   "desc": "Large companies outside the US, top 30% by profit",
+   "group": "quality",
+   "market": "Foreign market",
+   "period": [
+    "1990-07",
+    "2022-12"
+   ],
+   "per_year": 0.0557207422795456,
+   "market_per_year": 0.05201839530060903,
+   "mean": 0.003098461538461537,
+   "low": -0.008846153846153839,
+   "high": 0.015366153846153849,
+   "worst_drop": 0.532373280114411,
+   "market_worst_drop": 0.5594007637432594,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "V2",
+   "name": "Steady dividend growers",
+   "desc": "The VIG fund: ten or more years of rises",
+   "group": "quality",
+   "market": "SPY",
+   "period": [
+    "2006-06",
+    "2022-12"
+   ],
+   "per_year": 0.09212487839168526,
+   "market_per_year": 0.0897972133972027,
+   "mean": -0.0006889742137333927,
+   "low": -0.021366315610541087,
+   "high": 0.020859666390201575,
+   "worst_drop": 0.41113787413600245,
+   "market_worst_drop": 0.5079798268921216,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "V3",
+   "name": "Cheap, healthy and rising",
+   "desc": "The 100 cheapest, kept only if rising and sound",
+   "group": "quality",
+   "market": "SPY",
+   "period": [
+    "2017-01",
+    "2022-12"
+   ],
+   "per_year": 0.01138040508968996,
+   "market_per_year": 0.1109537333338968,
+   "mean": -0.0839837875769204,
+   "low": -0.24746082788109136,
+   "high": 0.06878013681697918,
+   "worst_drop": 0.46718706985090375,
+   "market_worst_drop": 0.23927137312964086,
+   "verdict": "inconclusive",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.08885571351169128,
+    "low": -0.25321533021947124,
+    "high": 0.0653274774521872,
+    "per_year": 0.006062082414635572,
+    "market_per_year": 0.1109537333338968,
+    "worst_drop": 0.46851234635710337,
+    "market_worst_drop": 0.23927137312964086,
+    "verdict": "inconclusive"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "W1",
+   "name": "Sell a put every month",
+   "desc": "On the S&P 500, with the cash set aside",
+   "group": "options",
+   "market": "SPY",
+   "period": [
+    "1996-10",
+    "2022-12"
+   ],
+   "per_year": 0.07382853869522821,
+   "market_per_year": 0.08680046241198558,
+   "mean": -0.018189241968816328,
+   "low": -0.04856740361106512,
+   "high": 0.012473210131718367,
+   "worst_drop": 0.3283897021274059,
+   "market_worst_drop": 0.5079798268921216,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "W2",
+   "name": "Iron condor every month",
+   "desc": "Sells a put and a call, buys cheaper ones as cover",
+   "group": "options",
+   "market": "SPY",
+   "period": [
+    "1993-02",
+    "2022-12"
+   ],
+   "per_year": 0.013904489288878219,
+   "market_per_year": 0.09516701421435703,
+   "mean": -0.08623296355064311,
+   "low": -0.13727444369021863,
+   "high": -0.03494745370303122,
+   "worst_drop": 0.41276597868140985,
+   "market_worst_drop": 0.5079798268921216,
+   "verdict": "fail",
+   "rebuilt_list": true
+  },
+  {
+   "id": "W3",
+   "name": "Shares plus put insurance",
+   "desc": "The S&P 500 and a put 5% below it, renewed monthly",
+   "group": "options",
+   "market": "SPY",
+   "period": [
+    "1993-02",
+    "2022-12"
+   ],
+   "per_year": 0.06383047754060867,
+   "market_per_year": 0.09516701421435703,
+   "mean": -0.0334083077088206,
+   "low": -0.05688596219805474,
+   "high": -0.005729589766971603,
+   "worst_drop": 0.3929911903268293,
+   "market_worst_drop": 0.5079798268921216,
+   "verdict": "fail",
+   "rebuilt_list": true
+  },
+  {
+   "id": "W4",
+   "name": "Sell puts in uptrends only",
+   "desc": "Treasury bills when SPY is below its 10-month average",
+   "group": "options",
+   "market": "SPY",
+   "period": [
+    "1996-10",
+    "2022-12"
+   ],
+   "per_year": 0.06088832902379271,
+   "market_per_year": 0.08680046241198558,
+   "mean": -0.03276920589130322,
+   "low": -0.08119894568974623,
+   "high": 0.017360588791591153,
+   "worst_drop": 0.263781966190222,
+   "market_worst_drop": 0.5079798268921216,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X1",
+   "name": "Growth companies",
+   "desc": "Large ones outside the US, dearest third against book value",
+   "group": "quality",
+   "market": "Foreign market",
+   "period": [
+    "1990-07",
+    "2022-12"
+   ],
+   "per_year": 0.035354749298423416,
+   "market_per_year": 0.05201839530060903,
+   "mean": -0.015341538461538464,
+   "low": -0.034360000000000036,
+   "high": 0.0034369230769230657,
+   "worst_drop": 0.6537855114047575,
+   "market_worst_drop": 0.5594007637432594,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X2",
+   "name": "Value companies",
+   "desc": "Large ones outside the US, cheapest third against book value",
+   "group": "quality",
+   "market": "Foreign market",
+   "period": [
+    "1990-07",
+    "2022-12"
+   ],
+   "per_year": 0.057655931080949685,
+   "market_per_year": 0.05201839530060903,
+   "mean": 0.009166153846153845,
+   "low": -0.011947692307692315,
+   "high": 0.030009230769230767,
+   "worst_drop": 0.602820695233018,
+   "market_worst_drop": 0.5594007637432594,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X3",
+   "name": "High dividend yield",
+   "desc": "US companies, top 30% by dividend against price",
+   "group": "quality",
+   "market": "US market",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "per_year": 0.10811415328985818,
+   "market_per_year": 0.09842735650830736,
+   "mean": 0.010532984293193715,
+   "low": -0.00901361256544501,
+   "high": 0.030658638743455483,
+   "worst_drop": 0.8805410195171782,
+   "market_worst_drop": 0.8365224657023862,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X4",
+   "name": "Cheap against earnings",
+   "desc": "US companies, cheapest 30% by price against profit",
+   "group": "quality",
+   "market": "US market",
+   "period": [
+    "1951-07",
+    "2022-12"
+   ],
+   "per_year": 0.14592508272540328,
+   "market_per_year": 0.10921287300391835,
+   "mean": 0.03458321678321678,
+   "low": 0.01665311188811179,
+   "high": 0.05269790209790212,
+   "worst_drop": 0.5612940253399431,
+   "market_worst_drop": 0.5031170717166411,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X5",
+   "name": "Slow expanders",
+   "desc": "Large companies outside the US adding the least to their assets",
+   "group": "quality",
+   "market": "Foreign market",
+   "period": [
+    "1990-07",
+    "2022-12"
+   ],
+   "per_year": 0.051839391745716945,
+   "market_per_year": 0.05201839530060903,
+   "mean": -0.00022461538461538588,
+   "low": -0.014787692307692283,
+   "high": 0.014301538461538458,
+   "worst_drop": 0.49902513813732263,
+   "market_worst_drop": 0.5594007637432594,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X6",
+   "name": "Profits backed by cash",
+   "desc": "The fifth whose profit leans least on accounting estimates",
+   "group": "quality",
+   "market": "US market",
+   "period": [
+    "1963-07",
+    "2022-12"
+   ],
+   "per_year": 0.11842715090461375,
+   "market_per_year": 0.10217384446471534,
+   "mean": 0.018522689075630247,
+   "low": 0.003433613445378127,
+   "high": 0.033505882352941156,
+   "worst_drop": 0.5539079241127964,
+   "market_worst_drop": 0.5031170717166413,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X7",
+   "name": "Shrinking share counts",
+   "desc": "US companies whose number of shares fell",
+   "group": "quality",
+   "market": "US market",
+   "period": [
+    "1963-07",
+    "2022-12"
+   ],
+   "per_year": 0.12368287514640919,
+   "market_per_year": 0.10217384446471534,
+   "mean": 0.01834789915966386,
+   "low": 0.006436974789915928,
+   "high": 0.03059663865546218,
+   "worst_drop": 0.4854129202968873,
+   "market_worst_drop": 0.5031170717166413,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "X9",
+   "name": "Small companies",
+   "desc": "The second-smallest fifth, leaving out the tiniest",
+   "group": "quality",
+   "market": "US market",
+   "period": [
+    "1926-07",
+    "2022-12"
+   ],
+   "per_year": 0.11382330170646382,
+   "market_per_year": 0.09944603667634078,
+   "mean": 0.02905906735751295,
+   "low": 0.0026113989637306205,
+   "high": 0.057651813471502694,
+   "worst_drop": 0.8787784918648164,
+   "market_worst_drop": 0.8365224657023862,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y1",
+   "name": "Last month's losers",
+   "desc": "Large US companies, worst 30% over one month",
+   "group": "prices",
+   "market": "US market",
+   "period": [
+    "1926-07",
+    "2022-12"
+   ],
+   "per_year": 0.09207041219243006,
+   "market_per_year": 0.09944603667634078,
+   "mean": 0.0004932642487046475,
+   "low": -0.015584455958549223,
+   "high": 0.016630051813471478,
+   "worst_drop": 0.854834120387934,
+   "market_worst_drop": 0.8365224657023862,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y2",
+   "name": "Five-year losers",
+   "desc": "Large US companies, worst 30% over five years",
+   "group": "prices",
+   "market": "US market",
+   "period": [
+    "1931-01",
+    "2022-12"
+   ],
+   "per_year": 0.1201242261886859,
+   "market_per_year": 0.10210458114188437,
+   "mean": 0.02645543478260869,
+   "low": 0.002627146739130376,
+   "high": 0.05251956521739125,
+   "worst_drop": 0.7138908114350675,
+   "market_worst_drop": 0.7135875675856284,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y3",
+   "name": "The calmest companies",
+   "desc": "The fifth whose prices move about least",
+   "group": "prices",
+   "market": "US market",
+   "period": [
+    "1963-07",
+    "2022-12"
+   ],
+   "per_year": 0.10555332202610934,
+   "market_per_year": 0.10217384446471534,
+   "mean": -0.0016168067226890823,
+   "low": -0.020092436974789945,
+   "high": 0.017179831932773088,
+   "worst_drop": 0.4291445339605987,
+   "market_worst_drop": 0.5031170717166413,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y11",
+   "name": "Volume surges",
+   "desc": "The 50 large companies trading most against their normal",
+   "group": "prices",
+   "market": "SPY",
+   "period": [
+    "2016-05",
+    "2022-12"
+   ],
+   "per_year": 0.06766297920847086,
+   "market_per_year": 0.11580226499216617,
+   "mean": -0.04335975593728726,
+   "low": -0.0937562487239872,
+   "high": 0.005792296834746946,
+   "worst_drop": 0.25802280167438296,
+   "market_worst_drop": 0.23927137312964075,
+   "verdict": "fail",
+   "rebuilt_list": true,
+   "first": {
+    "mean": -0.04576403386733249,
+    "low": -0.09651020644068142,
+    "high": 0.002573704421751872,
+    "per_year": 0.06506370530742211,
+    "market_per_year": 0.11580226499216617,
+    "worst_drop": 0.25916655506329433,
+    "market_worst_drop": 0.23927137312964075,
+    "verdict": "fail"
+   },
+   "rerun": "older-list fixes"
+  },
+  {
+   "id": "X8",
+   "name": "Only when the market is cheap",
+   "desc": "Price against ten years of profit, below its past middle",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1926-07",
+    "2022-12"
+   ],
+   "per_year": 0.07105549376774745,
+   "market_per_year": 0.09839243157698352,
+   "mean": -0.033584840709925255,
+   "low": -0.06023250548848906,
+   "high": -0.006042297849683307,
+   "worst_drop": 0.665677289360598,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "fail",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y4",
+   "name": "Hold less when it's jumpy",
+   "desc": "The share held falls as daily swings grow",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1928-08",
+    "2022-12"
+   ],
+   "per_year": 0.09037832836689819,
+   "market_per_year": 0.09526772046475962,
+   "mean": -0.013073215421061213,
+   "low": -0.03150807632829785,
+   "high": 0.004180964264472266,
+   "worst_drop": 0.5589589797550982,
+   "market_worst_drop": 0.8389501417385525,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y5",
+   "name": "Golden cross",
+   "desc": "The 50-day average above the 200-day",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "per_year": 0.08583291090075962,
+   "market_per_year": 0.09738772641911941,
+   "mean": -0.01959451351416655,
+   "low": -0.04976380100885414,
+   "high": 0.009490255495087108,
+   "worst_drop": 0.6179622515606626,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y6",
+   "name": "MACD",
+   "desc": "The usual settings: 12, 26 and 9 days",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "per_year": 0.06640462541554104,
+   "market_per_year": 0.09738772641911941,
+   "mean": -0.03843235148577171,
+   "low": -0.06449586252427661,
+   "high": -0.011770974042568341,
+   "worst_drop": 0.41282772250262667,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "fail",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y7",
+   "name": "Bollinger bands",
+   "desc": "Buy below the lower band, sell at the middle",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "per_year": 0.03003210511222787,
+   "market_per_year": 0.09738772641911941,
+   "mean": -0.07547689152717735,
+   "low": -0.10767104714007895,
+   "high": -0.04396992671099334,
+   "worst_drop": 0.675800476267822,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "fail",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y8",
+   "name": "Most industries rising",
+   "desc": "More than half of 49 above their 10-month average",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1927-06",
+    "2022-12"
+   ],
+   "per_year": 0.08137836702100221,
+   "market_per_year": 0.09705113823933753,
+   "mean": -0.023716529694852134,
+   "low": -0.05295896475229385,
+   "high": 0.004759668114644853,
+   "worst_drop": 0.4693596890266021,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y9",
+   "name": "November to April only",
+   "desc": "Treasury bills from May to October",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1926-11",
+    "2022-12"
+   ],
+   "per_year": 0.08395347271397324,
+   "market_per_year": 0.09835404987592966,
+   "mean": -0.023116029906318464,
+   "low": -0.05191098843367544,
+   "high": 0.004922275121807477,
+   "worst_drop": 0.5747131703366478,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Y10",
+   "name": "The turn of the month",
+   "desc": "Its last trading day and the next three",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "per_year": 0.08125220060593996,
+   "market_per_year": 0.09738772641911941,
+   "mean": -0.029476453232021728,
+   "low": -0.06392384979727295,
+   "high": 0.004767846684003254,
+   "worst_drop": 0.22721931616568314,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Z2",
+   "name": "Leave only when dear and falling",
+   "desc": "Out when the price is high for its profits and below trend",
+   "group": "timing",
+   "market": "US market",
+   "period": [
+    "1927-06",
+    "2022-12"
+   ],
+   "per_year": 0.1040778189287681,
+   "market_per_year": 0.09705113823933753,
+   "mean": 0.0029230144940214594,
+   "low": -0.013608919309919077,
+   "high": 0.020409086647331934,
+   "worst_drop": 0.7482339728242227,
+   "market_worst_drop": 0.8389501417385524,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Z1",
+   "name": "Own the strong, bet against the weak",
+   "desc": "Four factors long and short, plus Treasury bills",
+   "group": "options",
+   "market": "Foreign market",
+   "period": [
+    "1990-11",
+    "2022-12"
+   ],
+   "per_year": 0.037554184737365714,
+   "market_per_year": 0.05547813588779982,
+   "mean": -0.029553886010362698,
+   "low": -0.09698316062176165,
+   "high": 0.03943529145077729,
+   "worst_drop": 0.17430024677229994,
+   "market_worst_drop": 0.5594007637432594,
+   "verdict": "inconclusive",
+   "rebuilt_list": true
+  },
+  {
+   "id": "Z3",
+   "name": "Covered calls",
+   "desc": "The S&P 500, selling a call on it every month",
+   "group": "options",
+   "market": "SPY",
+   "period": [
+    "2002-05",
+    "2022-12"
+   ],
+   "per_year": 0.047278835157723575,
+   "market_per_year": 0.08378477695541364,
+   "mean": -0.03959783958834006,
+   "low": -0.07036849200293081,
+   "high": -0.008365460280145112,
+   "worst_drop": 0.3609356853583474,
+   "market_worst_drop": 0.5079798268921216,
+   "verdict": "fail",
+   "rebuilt_list": true
+  }
+ ],
+ "groups": {
+  "reports": "Reading company reports",
+  "value": "Cheap or shrinking companies",
+  "events": "Company events",
+  "baskets": "Sectors and factors",
+  "quality": "Fundamental: picked by their figures",
+  "prices": "Technical: picked by their prices",
+  "timing": "When to own the whole market",
+  "options": "Options strategies and short selling"
+ },
+ "softeners": [
+  {
+   "id": "G",
+   "name": "Trend rule on SPY",
+   "desc": "Shares above the 10-month average, T-bills below it",
+   "period": [
+    "1999-11",
+    "2022-12"
+   ],
+   "worst_drop": 0.20071315074900953,
+   "market_worst_drop": 0.5079798268921222,
+   "per_year": 0.07599751417884626,
+   "market_per_year": 0.06469674336321085,
+   "sharpe_gap": [
+    0.2361864645483114,
+    -0.15065998491067598,
+    0.6373006912487891
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "P",
+   "name": "Trend rule on five kinds of fund",
+   "desc": "US and foreign shares, bonds, property, commodities",
+   "period": [
+    "2006-12",
+    "2022-12"
+   ],
+   "worst_drop": 0.11261222496678414,
+   "market_worst_drop": 0.5079798268921225,
+   "per_year": 0.04706332332468355,
+   "market_per_year": 0.0855332758993439,
+   "sharpe_gap": [
+    0.04254690557711175,
+    -0.3970214322585598,
+    0.4372990599256558
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "Q1",
+   "name": "Trend rule, 21 other countries",
+   "desc": "The same rule, where I hadn't run it before",
+   "period": [
+    "1975-11",
+    "2022-12"
+   ],
+   "worst_drop": 0.21321999999999997,
+   "market_worst_drop": 0.6032929040446131,
+   "per_year": 0.11030444004557927,
+   "market_per_year": 0.11181458192218074,
+   "sharpe_gap": [
+    0.17294932361727336,
+    -0.01927119519703263,
+    0.3857487586662675
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "Q2",
+   "name": "Trend rule, US before 1994",
+   "desc": "The same rule, in years I hadn't run it on",
+   "period": [
+    "1927-05",
+    "1993-12"
+   ],
+   "worst_drop": 0.4300422476258402,
+   "market_worst_drop": 0.8365224657023862,
+   "per_year": 0.09480349540125155,
+   "market_per_year": 0.09968743444342221,
+   "sharpe_gap": [
+    0.08162679804421283,
+    -0.13391871785136605,
+    0.3185795978985037
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "R",
+   "name": "Trend rule plus factors, outside the US",
+   "desc": "Value, momentum and quality with the trend exit",
+   "period": [
+    "1991-05",
+    "2022-12"
+   ],
+   "worst_drop": 0.26037121500210214,
+   "market_worst_drop": 0.5594007637432593,
+   "per_year": 0.061877714339962475,
+   "market_per_year": 0.05563707952319019,
+   "sharpe_gap": [
+    0.10455036419619661,
+    -0.17224853752384783,
+    0.3866652043909253
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "I",
+   "name": "60% shares, 30% bonds, 10% gold",
+   "desc": "Evened up every quarter",
+   "period": [
+    "2005-01",
+    "2022-12"
+   ],
+   "worst_drop": 0.2862906391747573,
+   "market_worst_drop": 0.5079798268921224,
+   "per_year": 0.07532397591743556,
+   "market_per_year": 0.08696077537097424,
+   "sharpe_gap": [
+    0.1485850423088219,
+    -0.030044115565727395,
+    0.3354494327998935
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "H",
+   "name": "The 100 calmest large companies",
+   "desc": "Chosen each quarter from the 500 largest",
+   "period": [
+    "2017-02",
+    "2022-12"
+   ],
+   "worst_drop": 0.24134827435925887,
+   "market_worst_drop": 0.2392804000791373,
+   "per_year": 0.10294195962787467,
+   "market_per_year": 0.1113240096162289,
+   "sharpe_gap": [
+    0.03296572139122387,
+    -0.48702241429372156,
+    0.5752716880970891
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "W1",
+   "name": "Sell a put every month",
+   "desc": "On the S&P 500, with the cash set aside",
+   "period": [
+    "1996-10",
+    "2022-12"
+   ],
+   "worst_drop": 0.3283897021274059,
+   "market_worst_drop": 0.5079798268921216,
+   "per_year": 0.07382853869522821,
+   "market_per_year": 0.08680046241198558,
+   "sharpe_gap": [
+    0.04201209383454947,
+    -0.1563600249032012,
+    0.27359153350773335
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": "W2",
+   "name": "Iron condor every month",
+   "desc": "Sells a put and a call, buys cheaper ones as cover",
+   "period": [
+    "1993-02",
+    "2022-12"
+   ],
+   "worst_drop": 0.41276597868140985,
+   "market_worst_drop": 0.5079798268921216,
+   "per_year": 0.013904489288878219,
+   "market_per_year": 0.09516701421435703,
+   "sharpe_gap": [
+    -0.6218377449800003,
+    -1.1195163747640366,
+    -0.15536775912942385
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "W3",
+   "name": "Shares plus put insurance",
+   "desc": "The S&P 500 and a put 5% below it, renewed monthly",
+   "period": [
+    "1993-02",
+    "2022-12"
+   ],
+   "worst_drop": 0.3929911903268293,
+   "market_worst_drop": 0.5079798268921216,
+   "per_year": 0.06383047754060867,
+   "market_per_year": 0.09516701421435703,
+   "sharpe_gap": [
+    -0.14266349248206947,
+    -0.30776026994181643,
+    0.02685829667324682
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "W4",
+   "name": "Sell puts in uptrends only",
+   "desc": "Treasury bills when SPY is below its 10-month average",
+   "period": [
+    "1996-10",
+    "2022-12"
+   ],
+   "worst_drop": 0.263781966190222,
+   "market_worst_drop": 0.5079798268921216,
+   "per_year": 0.06088832902379271,
+   "market_per_year": 0.08680046241198558,
+   "sharpe_gap": [
+    0.023000413959573432,
+    -0.4133067812932489,
+    0.5235816985520824
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": "X8",
+   "name": "Only when the market is cheap",
+   "desc": "Price against ten years of profit, below its past middle",
+   "period": [
+    "1926-07",
+    "2022-12"
+   ],
+   "worst_drop": 0.665677289360598,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.07105549376774745,
+   "market_per_year": 0.09839243157698352,
+   "sharpe_gap": [
+    -0.08796128046400238,
+    -0.2652955685517358,
+    0.09410143779408577
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "Y3",
+   "name": "The calmest companies",
+   "desc": "The fifth whose prices move about least",
+   "period": [
+    "1963-07",
+    "2022-12"
+   ],
+   "worst_drop": 0.4291445339605987,
+   "market_worst_drop": 0.5031170717166413,
+   "per_year": 0.10555332202610934,
+   "market_per_year": 0.10217384446471534,
+   "sharpe_gap": [
+    0.10230386625473978,
+    -0.018321350530792084,
+    0.22785894348400232
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "Y4",
+   "name": "Hold less when it's jumpy",
+   "desc": "The share held falls as daily swings grow",
+   "period": [
+    "1928-08",
+    "2022-12"
+   ],
+   "worst_drop": 0.5589589797550982,
+   "market_worst_drop": 0.8389501417385525,
+   "per_year": 0.09037832836689819,
+   "market_per_year": 0.09526772046475962,
+   "sharpe_gap": [
+    0.07294098854775218,
+    -0.011172835273595808,
+    0.15271620247129772
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": "Y5",
+   "name": "Golden cross",
+   "desc": "The 50-day average above the 200-day",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "worst_drop": 0.6179622515606626,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.08583291090075962,
+   "market_per_year": 0.09738772641911941,
+   "sharpe_gap": [
+    0.040748122312673225,
+    -0.1354048613021722,
+    0.23204580135105674
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "Y6",
+   "name": "MACD",
+   "desc": "The usual settings: 12, 26 and 9 days",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "worst_drop": 0.41282772250262667,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.06640462541554104,
+   "market_per_year": 0.09738772641911941,
+   "sharpe_gap": [
+    -0.1001730084243603,
+    -0.2782404936229279,
+    0.069497907316264
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": "Y7",
+   "name": "Bollinger bands",
+   "desc": "Buy below the lower band, sell at the middle",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "worst_drop": 0.675800476267822,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.03003210511222787,
+   "market_per_year": 0.09738772641911941,
+   "sharpe_gap": [
+    -0.3867108237898789,
+    -0.5701800478265134,
+    -0.21652867885251736
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "Y8",
+   "name": "Most industries rising",
+   "desc": "More than half of 49 above their 10-month average",
+   "period": [
+    "1927-06",
+    "2022-12"
+   ],
+   "worst_drop": 0.4693596890266021,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.08137836702100221,
+   "market_per_year": 0.09705113823933753,
+   "sharpe_gap": [
+    0.015364233954731773,
+    -0.1595593690544132,
+    0.21123008326763593
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "Y9",
+   "name": "November to April only",
+   "desc": "Treasury bills from May to October",
+   "period": [
+    "1926-11",
+    "2022-12"
+   ],
+   "worst_drop": 0.5747131703366478,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.08395347271397324,
+   "market_per_year": 0.09835404987592966,
+   "sharpe_gap": [
+    0.03840336631919537,
+    -0.11189518318620925,
+    0.19630289953479782
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "Y10",
+   "name": "The turn of the month",
+   "desc": "Its last trading day and the next three",
+   "period": [
+    "1927-07",
+    "2022-12"
+   ],
+   "worst_drop": 0.22721931616568314,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.08125220060593996,
+   "market_per_year": 0.09738772641911941,
+   "sharpe_gap": [
+    0.2590188016342011,
+    0.05470430108199709,
+    0.4601423510282661
+   ],
+   "verdict": "does its job"
+  },
+  {
+   "id": "Z1",
+   "name": "Own the strong, bet against the weak",
+   "desc": "Four factors long and short, plus Treasury bills",
+   "period": [
+    "1990-11",
+    "2022-12"
+   ],
+   "worst_drop": 0.17430024677229994,
+   "market_worst_drop": 0.5594007637432594,
+   "per_year": 0.037554184737365714,
+   "market_per_year": 0.05547813588779982,
+   "sharpe_gap": [
+    0.07897497829631955,
+    -0.6876058349831178,
+    0.7982461239515961
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": "Z2",
+   "name": "Leave only when dear and falling",
+   "desc": "Out when the price is high for its profits and below trend",
+   "period": [
+    "1927-06",
+    "2022-12"
+   ],
+   "worst_drop": 0.7482339728242227,
+   "market_worst_drop": 0.8389501417385524,
+   "per_year": 0.1040778189287681,
+   "market_per_year": 0.09705113823933753,
+   "sharpe_gap": [
+    0.06707414408556407,
+    -0.03346078473266293,
+    0.18711370384329487
+   ],
+   "verdict": "doesn't"
+  },
+  {
+   "id": "Z3",
+   "name": "Covered calls",
+   "desc": "The S&P 500, selling a call on it every month",
+   "period": [
+    "2002-05",
+    "2022-12"
+   ],
+   "worst_drop": 0.3609356853583474,
+   "market_worst_drop": 0.5079798268921216,
+   "per_year": 0.047278835157723575,
+   "market_per_year": 0.08378477695541364,
+   "sharpe_gap": [
+    -0.1668862125025599,
+    -0.38360902224590565,
+    0.02974967900174482
+   ],
+   "verdict": "doesn't"
+  }
+ ],
+ "reruns": [
+  {
+   "id": "A",
+   "name": "Buy earnings surprises",
+   "first": -0.03365197275174106,
+   "again": -0.0306686230598495
+  },
+  {
+   "id": "B",
+   "name": "Profitable, cash-rich and rising",
+   "first": 0.06802096311665203,
+   "again": 0.06868839531590812
+  },
+  {
+   "id": "B2",
+   "name": "The same, no stock above 8%",
+   "first": 0.034544194615798086,
+   "again": 0.03574279611620197
+  },
+  {
+   "id": "C",
+   "name": "Buy the strongest reports",
+   "first": -0.0763132917767577,
+   "again": -0.032492712417114725
+  },
+  {
+   "id": "D",
+   "name": "Hold into earnings dates",
+   "first": -0.07772662466014968,
+   "again": -0.05108752502029144
+  },
+  {
+   "id": "E",
+   "name": "Strong reports, held into earnings",
+   "first": -0.09504099271416645,
+   "again": -0.07199875399913913
+  },
+  {
+   "id": "F",
+   "name": "The 25 cheapest companies",
+   "first": -0.024922366408467955,
+   "again": -0.009582630853151145
+  }
+ ],
+ "one_stock": [
+  {
+   "rule": "A",
+   "with": -0.026451432042996225,
+   "without": -0.027724949022647792,
+   "stock": "Sleep Number"
+  },
+  {
+   "rule": "B",
+   "with": 0.07182670163749391,
+   "without": -0.04011964958361061,
+   "stock": "GameStop"
+  },
+  {
+   "rule": "B2",
+   "with": 0.03888119049448746,
+   "without": -0.04011964958361061,
+   "stock": "GameStop"
+  },
+  {
+   "rule": "C",
+   "with": -0.04381411547020252,
+   "without": -0.043531105347505476,
+   "stock": "Amazon Com"
+  },
+  {
+   "rule": "D",
+   "with": -0.04162649625487056,
+   "without": -0.0453432815179698,
+   "stock": "RH"
+  },
+  {
+   "rule": "E",
+   "with": -0.07841355920179657,
+   "without": -0.08777803311166797,
+   "stock": "Sleep Number"
+  },
+  {
+   "rule": "J",
+   "with": 0.03454192137007704,
+   "stock": "GameStop",
+   "without": -0.03859909819657428
+  },
+  {
+   "rule": "T2",
+   "with": -0.028868464913980523,
+   "without": -0.04292959057153584,
+   "stock": "Moderna"
+  },
+  {
+   "rule": "T3",
+   "with": -0.0772408735690142,
+   "without": -0.07891101852193144,
+   "stock": "Zoom Communications"
+  },
+  {
+   "rule": "V3",
+   "with": -0.0839837875769204,
+   "without": -0.09629637189283599,
+   "stock": "Renewable Energy"
+  },
+  {
+   "rule": "L",
+   "with": -0.0037265678113804937,
+   "without": -0.03425583573152578,
+   "stock": "Cerence"
+  },
+  {
+   "rule": "M",
+   "with": -0.016633266381551767,
+   "without": -0.02644682929112233,
+   "stock": "Filana Therapeutics"
+  },
+  {
+   "rule": "U",
+   "with": -0.008686860739789784,
+   "without": -0.010593072634862775,
+   "stock": "Sleep Number"
+  }
+ ],
+ "rounds": [
+  {
+   "round": "1",
+   "what": "Earnings surprises; a monthly ranking",
+   "planned": "2026-12-11T09:42:08-07:00",
+   "recorded": "2026-12-11T10:14:59-07:00",
+   "plan": "plans/stocks/round1.md",
+   "label": "Round 1"
+  },
+  {
+   "round": "2",
+   "what": "A cap on any one stock",
+   "planned": "2026-12-11T11:31:37-07:00",
+   "recorded": "2026-12-11T11:37:00-07:00",
+   "plan": "plans/stocks/round2.md",
+   "label": "Round 2"
+  },
+  {
+   "round": "3",
+   "what": "Scoring reports; holding into earnings",
+   "planned": "2026-12-11T11:48:34-07:00",
+   "recorded": "2026-12-11T12:30:59-07:00",
+   "plan": "plans/stocks/round3.md",
+   "label": "Round 3"
+  },
+  {
+   "round": "4",
+   "what": "Strong reports held into earnings",
+   "planned": "2026-12-11T14:20:02-07:00",
+   "recorded": "2026-12-11T14:29:47-07:00",
+   "plan": "plans/stocks/round4.md",
+   "label": "Round 4"
+  },
+  {
+   "round": "5",
+   "what": "Deep value",
+   "planned": "2026-12-11T14:47:10-07:00",
+   "recorded": "2026-12-11T15:18:34-07:00",
+   "plan": "plans/stocks/round5.md",
+   "label": "Round 5"
+  },
+  {
+   "round": "6",
+   "what": "Trend, calm stocks and 60/30/10",
+   "planned": "2026-12-11T14:57:45-07:00",
+   "recorded": "2026-12-11T15:12:24-07:00",
+   "plan": "plans/stocks/round6.md",
+   "label": "Round 6"
+  },
+  {
+   "round": "7",
+   "what": "Buybacks; sector momentum",
+   "planned": "2026-12-11T15:23:40-07:00",
+   "recorded": "2026-12-11T17:37:07-07:00",
+   "plan": "plans/stocks/round7.md",
+   "label": "Round 7"
+  },
+  {
+   "round": "8",
+   "what": "Spin-offs",
+   "planned": "2026-12-11T17:29:01-07:00",
+   "recorded": "2026-12-11T18:13:40-07:00",
+   "plan": "plans/stocks/round8.md",
+   "label": "Round 8"
+  },
+  {
+   "round": "9",
+   "what": "Insider buying",
+   "planned": "2026-12-11T17:35:14-07:00",
+   "recorded": "2026-12-11T18:18:18-07:00",
+   "plan": "plans/stocks/round9.md",
+   "label": "Round 9"
+  },
+  {
+   "round": "10",
+   "what": "Merger arbitrage",
+   "planned": "2026-12-11T18:24:09-07:00",
+   "recorded": "2026-12-11T19:03:58-07:00",
+   "plan": "plans/stocks/round10.md",
+   "label": "Round 10"
+  },
+  {
+   "round": "13",
+   "what": "Factors; trend across five funds",
+   "planned": "2026-12-11T19:43:27-07:00",
+   "recorded": "2026-12-11T19:57:38-07:00",
+   "plan": "plans/stocks/round13.md",
+   "label": "Round 13"
+  },
+  {
+   "round": "14",
+   "what": "The trend rule in 21 other countries, and the US before 1994",
+   "planned": "2026-12-12T04:26:17-07:00",
+   "recorded": "2026-12-12T04:45:31-07:00",
+   "plan": "plans/stocks/round14.md",
+   "label": "Round 14"
+  },
+  {
+   "round": "11",
+   "what": "Tender offers and liquidations",
+   "planned": "2026-12-12T04:50:57-07:00",
+   "recorded": "2026-12-12T05:13:38-07:00",
+   "plan": "plans/stocks/round11.md",
+   "label": "Round 11"
+  },
+  {
+   "round": "12",
+   "what": "Small companies",
+   "planned": "2026-12-12T07:35:41-07:00",
+   "recorded": "2026-12-12T09:56:06-07:00",
+   "plan": "plans/stocks/round12.md",
+   "label": "Round 12"
+  },
+  {
+   "round": "5-rerun",
+   "what": "Deep value again, on better data",
+   "planned": "2026-12-12T09:05:06-07:00",
+   "recorded": "2026-12-12T09:57:29-07:00",
+   "plan": "plans/stocks/round5-rerun.md",
+   "label": "Round 5, again"
+  },
+  {
+   "round": "rounds1-4-rerun",
+   "what": "Rounds 1 to 4 again, on better data",
+   "planned": "2026-12-12T10:20:17-07:00",
+   "recorded": "2026-12-12T12:10:30-07:00",
+   "plan": "plans/stocks/rounds1-4-rerun.md",
+   "label": "Rounds 1 to 4, again"
+  },
+  {
+   "round": "15",
+   "what": "Selling options, and insurance, on the exchange's indexes",
+   "planned": "2026-12-13T02:54:42-07:00",
+   "recorded": "2026-12-13T03:49:20-07:00",
+   "plan": "plans/stocks/round15.md",
+   "label": "Round 15"
+  },
+  {
+   "round": "16",
+   "what": "Past winners, breakouts and dips",
+   "planned": "2026-12-13T02:54:42-07:00",
+   "recorded": "2026-12-13T03:49:20-07:00",
+   "plan": "plans/stocks/round16.md",
+   "label": "Round 16"
+  },
+  {
+   "round": "17",
+   "what": "Quality, dividend growers, and cheap shares that are rising",
+   "planned": "2026-12-13T02:54:42-07:00",
+   "recorded": "2026-12-13T03:49:20-07:00",
+   "plan": "plans/stocks/round17.md",
+   "label": "Round 17"
+  },
+  {
+   "round": "18",
+   "what": "23 textbook rules, to fill the gaps",
+   "planned": "2026-12-13T03:55:48-07:00",
+   "recorded": "2026-12-13T04:45:30-07:00",
+   "plan": "plans/stocks/round18.md",
+   "label": "Round 18"
+  },
+  {
+   "round": "19",
+   "what": "A trading community's day-trading rules",
+   "planned": "2026-12-13T05:19:48-07:00",
+   "recorded": "2026-12-13T13:37:26-07:00",
+   "plan": "plans/stocks/round19.md",
+   "label": "Round 19"
+  },
+  {
+   "round": "20",
+   "what": "The trend rule with tax and monthly saving",
+   "planned": "2026-12-13T14:44:50-07:00",
+   "recorded": "2026-12-13T15:22:16-07:00",
+   "plan": "plans/stocks/round20.md",
+   "label": "Round 20"
+  },
+  {
+   "round": "21",
+   "what": "21 public claims about funds, timing and options indexes",
+   "planned": "2026-12-13T15:07:43-07:00",
+   "recorded": "2026-12-13T16:10:59-07:00",
+   "plan": "plans/stocks/round21.md",
+   "label": "Round 21"
+  },
+  {
+   "round": "22",
+   "what": "Seven public claims about picking companies",
+   "planned": "2026-12-13T15:33:52-07:00",
+   "recorded": "2026-12-13T16:58:08-07:00",
+   "plan": "plans/stocks/round22.md",
+   "label": "Round 22"
+  },
+  {
+   "round": "23",
+   "what": "Seven public claims about options, at real prices",
+   "planned": "2026-12-13T16:03:31-07:00",
+   "recorded": "2026-12-13T18:47:25-07:00",
+   "plan": "plans/stocks/round23.md",
+   "label": "Round 23"
+  },
+  {
+   "round": "24",
+   "what": "Nine rules for options on single companies",
+   "planned": "2026-12-13T20:38:55-07:00",
+   "recorded": "2026-12-14T02:26:54-07:00",
+   "plan": "plans/stocks/round24.md",
+   "label": "Round 24"
+  }
+ ],
+ "faults": {
+  "reports_sampled": 600,
+  "reports_stale": 365,
+  "c_first_run": -0.05324427368052565,
+  "big_dead_on_old_list": 0.52,
+  "big_dead_on_new_list": 0.78
+ },
+ "textbook": [
+  "quality",
+  "prices",
+  "timing",
+  "options"
+ ],
+ "near_misses": [
+  {
+   "rule": "X4",
+   "p": 0.000216,
+   "bar": 0.0003333333333333334,
+   "wide_low": 0.01514405594405592,
+   "drop_ok": false,
+   "second_ahead": true,
+   "second_low": -0.0061776111111111085,
+   "bearable_cost": 12.527738927738918,
+   "sharpe_gap": [
+    0.17928565651407277,
+    0.03807112138857794,
+    0.33090777467080823
+   ],
+   "since_1990": {
+    "gap": 0.01849393939393939,
+    "low": -0.011048560606060603,
+    "high": 0.048790984848484806
+   }
+  },
+  {
+   "rule": "X6",
+   "p": 0.009264,
+   "bar": 0.0003333333333333334,
+   "wide_low": 0.0031831932773108947,
+   "drop_ok": false,
+   "second_ahead": true,
+   "second_low": -0.009881346153846168,
+   "bearable_cost": 7.174229691876744,
+   "sharpe_gap": [
+    0.05072814185529621,
+    -0.04078258015548575,
+    0.1408573345935837
+   ],
+   "since_1990": {
+    "gap": 0.012572727272727263,
+    "low": -0.007190984848484866,
+    "high": 0.03212734848484845
+   }
+  },
+  {
+   "rule": "X7",
+   "p": 0.001417,
+   "bar": 0.0003333333333333334,
+   "wide_low": 0.00621848739495798,
+   "drop_ok": true,
+   "second_ahead": true,
+   "second_low": -0.019912742855726098,
+   "bearable_cost": 7.115966386554614,
+   "sharpe_gap": [
+    0.14537235478740484,
+    0.0568605845132772,
+    0.24332100651399602
+   ],
+   "since_1990": {
+    "gap": 0.009721212121212113,
+    "low": -0.0062818939393939404,
+    "high": 0.02697886363636363
+   }
+  },
+  {
+   "rule": "X9",
+   "p": 0.015068,
+   "bar": 0.0003333333333333334,
+   "wide_low": 0.003431062176165786,
+   "drop_ok": true,
+   "second_ahead": true,
+   "second_low": -0.02194598762050139,
+   "bearable_cost": 10.686355785837664,
+   "sharpe_gap": [
+    -0.019347696517752096,
+    -0.11110936586304042,
+    0.06747844870472973
+   ],
+   "since_1990": {
+    "gap": 0.00822727272727272,
+    "low": -0.02579704545454548,
+    "high": 0.04280045454545454
+   }
+  },
+  {
+   "rule": "Y2",
+   "p": 0.015694,
+   "bar": 0.0003333333333333334,
+   "wide_low": 0.002168478260869555,
+   "drop_ok": true,
+   "second_ahead": true,
+   "second_low": -0.010240743243243273,
+   "bearable_cost": 9.818478260869556,
+   "sharpe_gap": [
+    0.006853990170548215,
+    -0.10476069110652504,
+    0.12195587946854722
+   ],
+   "since_1990": {
+    "gap": 0.023842424242424234,
+    "low": -0.009245681818181828,
+    "high": 0.057512196969696956
+   }
+  }
+ ],
+ "costs_matter": [
+  "X7",
+  "Y11",
+  "Z1"
+ ],
+ "since_1990": {
+  "Y8": {
+   "growth": 0.06595638783610025,
+   "spy_growth": 0.09818865207455629,
+   "worst_drop": 0.4451432361838227,
+   "gap": -0.035388586663761074,
+   "low": -0.06985661584691101,
+   "high": 0.0008364073185040094,
+   "sharpe": 0.40057534294989494,
+   "spy_sharpe": 0.5269342870199272,
+   "spy_worst_drop": 0.5017186076558937,
+   "complement": "doesn't",
+   "worth_holding_beside": false
+  },
+  "Y10": {
+   "growth": 0.04884650657121026,
+   "spy_growth": 0.09818865207455629,
+   "worst_drop": 0.1793745848330166,
+   "gap": -0.055397006870431795,
+   "low": -0.10072841324774406,
+   "high": -0.008586344900174882,
+   "sharpe": 0.3484852255848341,
+   "spy_sharpe": 0.5269342870199272,
+   "spy_worst_drop": 0.5017186076558937,
+   "complement": "unclear",
+   "worth_holding_beside": false
+  },
+  "trend": {
+   "growth": 0.0900955010376221,
+   "spy_growth": 0.09818865207455629,
+   "worst_drop": 0.1928864348742534,
+   "gap": -0.013228092887957605,
+   "low": -0.04878027539501318,
+   "high": 0.02503030267194612,
+   "sharpe": 0.6101002556017076,
+   "spy_sharpe": 0.5269342870199272,
+   "spy_worst_drop": 0.5017186076558937,
+   "complement": "does its job",
+   "worth_holding_beside": true
+  }
+ },
+ "after_launch": {
+  "W1": {
+   "from": "2007-07",
+   "per_year": 0.05331116104998257,
+   "spy_per_year": 0.08315446242449642,
+   "sharpe": 0.4415522883283957,
+   "spy_sharpe": 0.5317215336888675
+  },
+  "W2": {
+   "from": "2015-09",
+   "per_year": -0.03509093044618661,
+   "spy_per_year": 0.1149275649697572,
+   "sharpe": -0.6894660342118156,
+   "spy_sharpe": 0.6923800036675493
+  },
+  "W3": {
+   "from": "2015-09",
+   "per_year": 0.0888113966006141,
+   "spy_per_year": 0.1149275649697572,
+   "sharpe": 0.6643036357279228,
+   "spy_sharpe": 0.6923800036675493
+  },
+  "W4": {
+   "from": "2007-07",
+   "per_year": 0.02983849916293524,
+   "spy_per_year": 0.08315446242449642,
+   "sharpe": 0.280273472654732,
+   "spy_sharpe": 0.5317215336888675
+  }
+ },
+ "second_tests": {
+  "T1": {
+   "from": "2017-02",
+   "per_year": 0.11601422094232383,
+   "market_per_year": 0.10985226530056869,
+   "mean": 0.012594154342962436,
+   "low": -0.07636883700498422,
+   "high": 0.09763363883033549
+  },
+  "V1": {
+   "from": "2016-04",
+   "per_year": 0.11122686324108444,
+   "market_per_year": 0.11636648120114113,
+   "mean": -0.002070870697834712,
+   "low": -0.056048278695392625,
+   "high": 0.051859594340345455
+  },
+  "V2": {
+   "from": "2013-11",
+   "per_year": 0.1073566986795278,
+   "market_per_year": 0.10908939005533203,
+   "mean": -0.0025968910595021498,
+   "low": -0.03636500680360808,
+   "high": 0.03244360617268943
+  },
+  "X1": {
+   "from": "2000-06",
+   "per_year": 0.06001972152058177,
+   "market_per_year": 0.06422821756946706,
+   "mean": -0.002816898418955935,
+   "low": -0.023868333047181375,
+   "high": 0.01721964568235858
+  },
+  "X2": {
+   "from": "2000-06",
+   "per_year": 0.06297677605905005,
+   "market_per_year": 0.06422821756946706,
+   "mean": -0.00016247523089462217,
+   "low": -0.021982007606913535,
+   "high": 0.022130883925531378
+  },
+  "X3": {
+   "from": "2006-12",
+   "per_year": 0.08147446153019078,
+   "market_per_year": 0.08553327589934412,
+   "mean": -0.004903434407008121,
+   "low": -0.032629214289879,
+   "high": 0.024137294723393866
+  },
+  "X4": {
+   "from": "1978-01",
+   "per_year": 0.13382937543449303,
+   "market_per_year": 0.11626707192486707,
+   "mean": 0.016999999999999994,
+   "low": -0.0061776111111111085,
+   "high": 0.04077566666666668
+  },
+  "X5": {
+   "from": "2009-01",
+   "per_year": 0.1448181029673492,
+   "market_per_year": 0.13201227138383653,
+   "mean": 0.010460928571428567,
+   "low": -0.0145794,
+   "high": 0.03733087857142854
+  },
+  "X6": {
+   "from": "1997-01",
+   "per_year": 0.09801301424417375,
+   "market_per_year": 0.08663923683670838,
+   "mean": 0.014338461538461527,
+   "low": -0.009881346153846168,
+   "high": 0.03805009615384612
+  },
+  "X7": {
+   "from": "2007-01",
+   "per_year": 0.09181113190127332,
+   "market_per_year": 0.08509624507904912,
+   "mean": 0.008928783000459434,
+   "low": -0.019912742855726098,
+   "high": 0.039049538056457715
+  },
+  "X9": {
+   "from": "2000-06",
+   "per_year": 0.07321633092367374,
+   "market_per_year": 0.06422821756946706,
+   "mean": 0.016912522827686783,
+   "low": -0.02194598762050139,
+   "high": 0.05606672618979271
+  },
+  "Y1": {
+   "from": "1991-01",
+   "per_year": 0.07818063918661311,
+   "market_per_year": 0.10388520589719641,
+   "mean": -0.014800000000000015,
+   "low": -0.042536171875000015,
+   "high": 0.011794453124999979
+  },
+  "Y2": {
+   "from": "1986-01",
+   "per_year": 0.12267224209280969,
+   "market_per_year": 0.10481062744161207,
+   "mean": 0.020397297297297293,
+   "low": -0.010240743243243273,
+   "high": 0.05211128378378384
+  },
+  "Y3": {
+   "from": "2011-11",
+   "per_year": 0.11734599181630889,
+   "market_per_year": 0.12638158122446752,
+   "mean": -0.011555946642274814,
+   "low": -0.04822172237983339,
+   "high": 0.023716623093833468
+  },
+  "X8": {
+   "from": "1990-01",
+   "per_year": 0.02997137507895209,
+   "market_per_year": 0.09818865207455629,
+   "mean": -0.07565191436478255,
+   "low": -0.12693518309637303,
+   "high": -0.0211325754007795
+  },
+  "Y4": {
+   "from": "1992-08",
+   "per_year": 0.05632908952661686,
+   "market_per_year": 0.06338639929733714,
+   "mean": -0.011289746781951257,
+   "low": -0.029907538209656956,
+   "high": 0.007941283217519314
+  },
+  "Y5": {
+   "from": "1991-07",
+   "per_year": 0.048392619274110205,
+   "market_per_year": 0.0582549804431971,
+   "mean": -0.015412597097933406,
+   "low": -0.05864779899638128,
+   "high": 0.02881660372778288
+  },
+  "Y6": {
+   "from": "1991-07",
+   "per_year": 0.02480974882236442,
+   "market_per_year": 0.0582549804431971,
+   "mean": -0.03867599912563614,
+   "low": -0.07812901649361673,
+   "high": 0.0010647796976189735
+  },
+  "Y7": {
+   "from": "1991-07",
+   "per_year": 0.023587379975440914,
+   "market_per_year": 0.0582549804431971,
+   "mean": -0.04258247570766857,
+   "low": -0.09270017953578882,
+   "high": 0.007024055940769639
+  },
+  "Y8": {
+   "from": "1990-07",
+   "per_year": 0.04864241652358747,
+   "market_per_year": 0.05197104743236047,
+   "mean": -0.010440487364494455,
+   "low": -0.05153328704870522,
+   "high": 0.03371001497998069
+  },
+  "Y9": {
+   "from": "1990-11",
+   "per_year": 0.07113469037132703,
+   "market_per_year": 0.055443300057128164,
+   "mean": 0.007768321539862774,
+   "low": -0.03354362154294811,
+   "high": 0.0515461348733208
+  },
+  "Y10": {
+   "from": "1991-07",
+   "per_year": 0.050601710675199696,
+   "market_per_year": 0.0582549804431971,
+   "mean": -0.017949286221722944,
+   "low": -0.06992444406233533,
+   "high": 0.03499922003564389
+  },
+  "Z2": {
+   "from": "1990-01",
+   "per_year": 0.09606258335543694,
+   "market_per_year": 0.09818865207455629,
+   "mean": -0.007008645822676853,
+   "low": -0.041844238663805905,
+   "high": 0.03159044501531852
+  },
+  "Z1": {
+   "from": "1994-01",
+   "per_year": 0.02625537134759215,
+   "market_per_year": 0.09624778897855024,
+   "mean": -0.07638620689655173,
+   "low": -0.1473771551724137,
+   "high": -0.0034042672413794398
+  }
+ },
+ "bounce_costs": {
+  "no_costs": 0.11029283506700605,
+  "with_costs": 0.036661425778279355,
+  "spy": 0.11694493295084563
+ },
+ "countries": {
+  "tested": 21,
+  "passed": 15
+ },
+ "calm_periods": {
+  "21 countries, 1975-1993": {
+   "per_year": 0.15340727520864372,
+   "spy_per_year": 0.16563930398944193,
+   "worst_drop": 0.21321999999999997,
+   "spy_worst_drop": 0.2500123368749999
+  },
+  "SPY, 2016-2022": {
+   "per_year": 0.0655720841554126,
+   "spy_per_year": 0.11398301125621613,
+   "worst_drop": 0.20071315074900986,
+   "spy_worst_drop": 0.2392804000791373
+  }
+ },
+ "deep_value": {
+  "first_run": -0.024922366408467955,
+  "better_list_only": -0.029210508452325454,
+  "every_fix": -0.009582630853151145
+ },
+ "counts": {
+  "rules": 50,
+  "textbook": 33,
+  "above_zero": 5,
+  "below_zero": 8,
+  "complements": 23,
+  "complements_pass": 8
+ }
+}
